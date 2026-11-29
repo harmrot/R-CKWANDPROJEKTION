@@ -108,12 +108,6 @@ window.ARCHIV = {
       info: [],
       media: [
         { video: "media/studie_03/C0024.mp4", poster: "media/studie_03/C0024.jpg", caption: "C0024" },
-        { image: "media/studie_03/_DSC1563.jpg", caption: "_DSC1563" },
-        { image: "media/studie_03/_DSC1564.jpg", caption: "_DSC1564" },
-        { image: "media/studie_03/_DSC1565.jpg", caption: "_DSC1565" },
-        { image: "media/studie_03/_DSC1566.jpg", caption: "_DSC1566" },
-        { image: "media/studie_03/_DSC1568.jpg", caption: "_DSC1568" },
-        { image: "media/studie_03/_DSC1569.jpg", caption: "_DSC1569" },
         { image: "media/studie_03/_DSC1570.jpg", caption: "_DSC1570" },
         { image: "media/studie_03/_DSC1571.jpg", caption: "_DSC1571" },
         { image: "media/studie_03/_DSC1572.jpg", caption: "_DSC1572" },
