@@ -16,7 +16,7 @@ window.ARCHIV = {
   site: {
     title: "archive_47151120",
     note: "",        // small line under the register; "" hides it
-    panel: true,     // type & layout panel. true while designing, false for the live site.
+    panel: false,     // type & layout panel. true while designing, false for the live site.
                      // Live site: open  yourdomain.com/?panel  to show it anyway.
   },
 
