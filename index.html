@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>archive_47151120</title>
+<meta name="description" content="Project documentation">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3C/svg%3E">
+<style>
+/* VOICE   quiet archive, the work speaks, the page stays out of the way
+   IDEA    an exhibition wall read from left to right: film, plates in pairs, wall text
+   PICTURE the project's video large at the start of a sideways band, its photographs as pairs after it
+   COLOUR  white ground, black ink, one grey for secondary lines, hairlines (fixed light palette, as briefed)
+   TYPE    Helvetica Neue only; sizes and weights come from content.js and the Aa panel
+   LAYOUT  laptop: register as one line on top, below it the project as a band that scrolls sideways, indented from the left; phone: one stacked column */
+:root{color-scheme:light;--bg:#fff;--ink:#000;--grey:hsl(0 0% 54%);--line:#e2e2e2;--rule:#e2e2e2;--off:color-mix(in srgb,var(--grey) 70%,#000);
+--indent:14vw;--mar:28px;--gap:64px;--stage-h:56vh;--ps:.62;--text-w:24em;--thumb-h:44px;
+--nav-s:15px;--nav-w:400;--meta-s:12px;--meta-w:300;--ttl-s:15px;--ttl-w:500;--txt-s:15px;--txt-w:400;--lead:1.4;--cap-s:12px;--cap-w:400;--hd-s:12px;--hd-w:300;
+--font:"Helvetica Neue","HelveticaNeue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--txt-s);font-weight:var(--txt-w);line-height:var(--lead);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+img,video{display:block}
+p{margin:0 0 1em}
+.top{display:flex;align-items:flex-start;padding:var(--mar) var(--mar) 1em;border-bottom:1px solid var(--line)}
+.site{flex:none;min-width:calc(var(--indent) - var(--mar));padding-right:2.4em;display:flex;justify-content:space-between;align-items:baseline;gap:1em;font-size:var(--ttl-s);font-weight:var(--ttl-w);line-height:1.25}
+.site a{text-decoration:none;overflow-wrap:anywhere}
+.idx{display:none}
+#nav{flex:1;display:flex;gap:2.4em}
+.grp{display:flex;flex-wrap:wrap;gap:.6em 2.4em;list-style:none;margin:0;padding:0}
+.grp+.grp{margin-left:auto;flex:none;flex-wrap:nowrap}
+.grp a{display:block;text-decoration:none}
+.t{display:block;font-size:var(--nav-s);font-weight:var(--nav-w);line-height:1.25;color:var(--off)}
+.m{display:block;font-size:var(--meta-s);font-weight:var(--meta-w);line-height:1.3;color:var(--grey);margin-top:.2em}
+.compact .m{display:none}
+.grp a[aria-current] .t,.grp a:hover .t{color:var(--ink)}
+.compact .grp a[aria-current] .t{text-decoration:underline}
+.band{overflow-x:auto;overflow-y:auto;overscroll-behavior:contain;padding:2.2em 0 1.4em;scrollbar-width:thin;scrollbar-color:#d4d4d4 transparent}
+.track{display:flex;align-items:flex-start;gap:var(--gap);width:max-content;padding:0 var(--mar) 0 var(--indent)}
+.blk{flex:none;margin:0}
+.open{display:block;cursor:zoom-in}
+.b-video video{height:var(--stage-h);width:auto;aspect-ratio:auto 16/9;background:#f3f3f3}
+.cap{font-size:var(--cap-s);font-weight:var(--cap-w);line-height:1.4;margin-top:.7em}
+.ctl{display:flex;flex-wrap:wrap;gap:.4em 1.4em;margin-top:.8em;font-size:var(--cap-s);color:var(--grey);font-variant-numeric:tabular-nums}
+.ctl button{color:inherit;min-height:24px}
+.ctl button:hover{color:var(--ink)}
+.pair{display:flex;align-items:flex-start;gap:16px}
+.pair figure{margin:0}
+.pair img{height:calc(var(--stage-h) * var(--ps));width:auto;aspect-ratio:auto 3/2;background:#f3f3f3}
+.series{display:flex;flex-wrap:wrap;gap:6px;margin-top:1.6em;width:0;min-width:100%}
+.series button{flex:none;height:var(--thumb-h);opacity:.45;transition:opacity .2s}
+.series button[aria-current=true],.series button:hover{opacity:1}
+.series img{height:100%;width:auto}
+[data-thumbs=square] .series button{width:var(--thumb-h)}
+[data-thumbs=portrait] .series button{width:calc(var(--thumb-h)*.8)}
+[data-thumbs=square] .series img,[data-thumbs=portrait] .series img{width:100%;object-fit:cover}
+.b-text{width:var(--text-w);overflow-wrap:break-word}
+.b-text h2{font-size:var(--ttl-s);font-weight:var(--ttl-w);margin:0 0 1.6em;line-height:1.25;overflow-wrap:anywhere}
+.b-text h2 strong{font-weight:700}
+.b-text h2.hd{font-size:var(--hd-s);font-weight:var(--hd-w);line-height:1.45;margin-bottom:2em}
+.b-info{width:min(36em,calc(100vw - var(--indent) - var(--mar)))}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.25em 1.4em;margin:2em 0 0;font-size:var(--cap-s);line-height:1.4}
+.facts dt{color:var(--grey)}
+.facts dd{margin:0}
+.lb{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;padding:var(--mar)}
+.lb-top,.lb-bot{display:flex;justify-content:space-between;align-items:flex-start;gap:2em;font-size:var(--cap-s);line-height:1.4}
+.lb-top button,.lb-bot button{min-height:24px}
+.lb-r{display:flex;gap:1.4em;flex:none;color:var(--grey);font-variant-numeric:tabular-nums}
+.lb-r button{color:inherit}
+.lb-r button:hover{color:var(--ink)}
+.lb-fig{position:relative}
+.lb-m{position:absolute;inset:0}
+.lb-m img,.lb-m video{width:100%;height:100%;object-fit:contain}
+.lb-prev,.lb-next{position:absolute;top:0;bottom:0;width:50%;z-index:2;cursor:w-resize}
+.lb-prev{left:0}
+.lb-next{right:0;cursor:e-resize}
+.aa{position:fixed;right:16px;bottom:16px;z-index:40;width:44px;height:44px;border:1px solid var(--ink);background:var(--bg);text-align:center;font:500 15px/1 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.aa[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+.panel{position:fixed;right:16px;bottom:68px;z-index:40;width:min(340px,calc(100vw - 32px));max-height:calc(100% - 96px);overflow:auto;background:var(--bg);border:1px solid var(--ink);padding:12px 14px 14px;font:12px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400}
+.ph{display:flex;justify-content:space-between;align-items:baseline}
+.ph strong{font-weight:500}
+.panel fieldset{border:0;border-top:1px solid var(--rule);margin:10px 0 0;padding:8px 0 0}
+.panel legend{float:left;width:100%;padding:0 0 6px;color:#6b6b6b}
+.row{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.4em;gap:2px 8px;align-items:center;min-height:28px;clear:both}
+.row output{text-align:right;font-variant-numeric:tabular-nums}
+.row select{grid-column:2/4;margin-bottom:6px;padding:3px 4px;border:1px solid #cfcfcf;background:#fff;border-radius:0}
+.row input[type=range]{width:100%;accent-color:#000;margin:0}
+.row input[type=checkbox]{accent-color:#000;justify-self:start;width:16px;height:16px;margin:0}
+.pb{display:flex;gap:8px;margin-top:12px}
+.pb button{flex:1;min-height:34px;border:1px solid var(--ink);text-align:center}
+.pb button:first-child{background:var(--ink);color:var(--bg)}
+.panel textarea{width:100%;margin-top:8px;height:8.5em;font:11px/1.35 ui-monospace,Menlo,monospace;border:1px solid #cfcfcf;padding:6px;resize:vertical;color:#333}
+.ps{color:#6b6b6b;margin:6px 0 0}
+.ps code{font:11px ui-monospace,Menlo,monospace;color:#000}
+@media (prefers-reduced-motion:reduce){.series button{transition:none}}
+@media (max-width:760px){
+html,body{height:auto}
+body{display:block;overflow:visible}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);display:block;padding:14px 16px 12px;max-height:100svh;overflow-y:auto}
+.site{min-width:0;padding:0}
+.idx{display:block;flex:none;font-size:var(--cap-s);font-weight:400;color:var(--grey);min-height:28px}
+#nav{display:none;flex-direction:column;gap:1.6em;padding:1.4em 0 .6em}
+.top.menu #nav{display:flex}
+.grp{flex-direction:column;gap:.9em}
+.grp+.grp{margin-left:0}
+.band{overflow:visible;padding:22px 16px 96px}
+.track{display:block;width:auto;padding:0}
+.b-video{margin-bottom:28px}
+.b-video video{width:100%;height:auto}
+.pair img{width:100%;height:auto}
+.pair figure{flex:1 1 0}
+.b-text,.b-info{width:auto;margin-top:44px}
+.lb{padding:16px}
+}
+</style>
+</head>
+<body>
+<header class="top" id="reg">
+  <div class="site"><a id="home" href="#"></a><button type="button" class="idx" id="idx" aria-expanded="false" aria-controls="nav">index</button></div>
+  <nav id="nav" aria-label="Projects"></nav>
+</header>
+<main class="band" id="main"></main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fullscreen view" hidden>
+  <div class="lb-top"><span id="lbTitle"></span><button type="button" id="lbClose">close</button></div>
+  <div class="lb-fig">
+    <div class="lb-m" id="lbMedia"></div>
+    <button type="button" class="lb-prev" id="lbPrev" aria-label="Previous"></button>
+    <button type="button" class="lb-next" id="lbNext" aria-label="Next"></button>
+  </div>
+  <div class="lb-bot"><span class="cap" id="lbCap"></span><span class="lb-r"><button type="button" id="lbSound" hidden>sound: off</button><span id="lbCount"></span></span></div>
+</div>
+
+<button type="button" class="aa" id="aa" aria-expanded="false" aria-controls="panel" aria-label="Type and layout" hidden>Aa</button>
+<form class="panel" id="panel" hidden></form>
+
+<noscript><p style="padding:28px">This archive needs JavaScript.</p></noscript>
+<script src="content.js"></script>
+<script>
+(function () {
+  "use strict";
+  const A = window.ARCHIV;
+  const $ = id => document.getElementById(id);
+  if (!A || !Array.isArray(A.projects) || !A.projects.length) {
+    $("main").innerHTML = "<p style='padding:28px'>content.js is missing or has an error. Check the file next to index.html.</p>";
+    return;
+  }
+
+  /* ---------- helpers ---------- */
+  const root = document.documentElement;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const inline = s => esc(s)
+    .replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*\n]+)\*/g, "<em>$1</em>")
+    .replace(/_(?![^<]*>)/g, "_<wbr>")
+    .replace(/\n/g, "<br>");
+  const paras = s => String(s ?? "").trim() ? String(s).trim().split(/\n\s*\n/).map(p => `<p>${inline(p.trim())}</p>`).join("") : "";
+  const plain = s => String(s ?? "").replace(/\*|\[|\]\([^)]*\)/g, "").split("\n")[0];
+  const pad = n => String(n).padStart(2, "0");
+  const slugify = s => plain(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "p";
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const merge = (a, b) => {
+    if (b === undefined || b === null) return clone(a);
+    if (Array.isArray(a)) return Array.isArray(b) ? a.map((v, i) => (typeof b[i] === "number" ? b[i] : v)) : a.slice();
+    if (a && typeof a === "object") { const o = {}; for (const k in a) o[k] = merge(a[k], b[k]); return o; }
+    return typeof b === typeof a ? b : a;
+  };
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  const mq = window.matchMedia("(max-width: 760px)");
+
+  /* ---------- data ---------- */
+  const site = Object.assign({ title: "archive", note: "", panel: false }, A.site || {});
+  const seen = new Set();
+  const P = A.projects.map((p, i) => {
+    let slug = slugify(p.slug || p.title || "p" + (i + 1));
+    while (seen.has(slug)) slug += "-" + (i + 1);
+    seen.add(slug);
+    return Object.assign({}, p, { slug, media: (p.media || []).filter(m => m && (m.image || m.video)) });
+  });
+
+  /* ---------- style ---------- */
+  const FALLBACK = { register: "detailed", indent: 14, margin: 28, gap: 64, stageHeight: 56, photoScale: 62, textWidth: 24, thumbs: "original", thumbSize: 44, grey: 54, lines: true,
+    type: { register: { size: 15, weight: 400 }, meta: { size: 12, weight: 300 }, title: { size: 15, weight: 500 }, text: { size: 15, weight: 400, leading: 1.4 }, caption: { size: 12, weight: 400 }, heading: { size: 12, weight: 300 } } };
+  const DEF = merge(FALLBACK, A.style);
+  const panelOn = site.panel === true || /[?&]panel\b/.test(location.search);
+  const KEY = "archiv-style-v2:" + site.title;
+  let S = panelOn ? merge(DEF, store.get(KEY)) : clone(DEF);
+  const VARS = [["register", "nav"], ["meta", "meta"], ["title", "ttl"], ["text", "txt"], ["caption", "cap"], ["heading", "hd"]];
+
+  function apply() {
+    const r = root.style, t = S.type;
+    r.setProperty("--indent", S.indent + "vw");
+    r.setProperty("--mar", S.margin + "px");
+    r.setProperty("--gap", S.gap + "px");
+    r.setProperty("--stage-h", S.stageHeight + "vh");
+    r.setProperty("--ps", S.photoScale / 100);
+    r.setProperty("--text-w", S.textWidth + "em");
+    r.setProperty("--thumb-h", S.thumbSize + "px");
+    r.setProperty("--grey", `hsl(0 0% ${S.grey}%)`);
+    r.setProperty("--line", S.lines ? "#e2e2e2" : "transparent");
+    for (const [k, v] of VARS) { r.setProperty(`--${v}-s`, t[k].size + "px"); r.setProperty(`--${v}-w`, t[k].weight); }
+    r.setProperty("--lead", t.text.leading);
+    $("reg").classList.toggle("compact", S.register === "compact");
+    root.dataset.thumbs = S.thumbs;
+  }
+
+  /* ---------- register ---------- */
+  const nav = $("nav"), main = $("main"), reg = $("reg");
+  $("home").textContent = site.title;
+  $("home").href = "#" + P[0].slug;
+  const groups = [];
+  for (const p of P) { const g = p.group || ""; let G = groups.find(x => x.g === g); if (!G) groups.push(G = { g, items: [] }); G.items.push(p); }
+  nav.innerHTML = groups.map(G => `<ul class="grp">${G.items.map(p =>
+    `<li><a href="#${esc(p.slug)}" data-slug="${esc(p.slug)}"><span class="t">${inline(p.title)}</span>${p.meta ? `<span class="m">${inline(p.meta)}</span>` : ""}</a></li>`).join("")}</ul>`).join("");
+
+  function setMenu(open) {
+    reg.classList.toggle("menu", open);
+    $("idx").setAttribute("aria-expanded", open);
+    $("idx").textContent = open ? "close" : "index";
+  }
+  $("idx").addEventListener("click", () => setMenu(!reg.classList.contains("menu")));
+  nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+
+  /* ---------- project ---------- */
+  let cur = null, pi = 0, sound = false;
+  const photos = () => cur.media.filter(m => m.image);
+  const alt = m => esc(plain(m.caption));
+  function media(m, ctx) {
+    if (m.video) {
+      return `<video src="${esc(m.video)}"${m.poster ? ` poster="${esc(m.poster)}"` : ""} muted loop playsinline autoplay preload="auto" aria-label="${alt(m)}"></video>`;
+    }
+    return `<img src="${esc(m.image)}" alt="${alt(m)}"${ctx === "lazy" ? ' loading="lazy"' : ""}>`;
+  }
+  const thumb = m => `<img src="${esc(m.thumb || m.image)}" alt="" loading="lazy">`;
+  const facts = p => (p.facts && p.facts.length) ? `<dl class="facts">${p.facts.map(f => `<dt>${inline(f[0])}</dt><dd>${inline(f[1])}</dd>`).join("")}</dl>` : "";
+
+  function current() {
+    let h = "";
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    return P.find(p => p.slug === h) || P[0];
+  }
+
+  function show() {
+    const p = current();
+    if (p !== cur) { cur = p; pi = 0; }
+    nav.querySelectorAll("a").forEach(a => a.dataset.slug === p.slug ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    document.title = plain(p.title) + " · " + site.title;
+    render();
+    main.scrollLeft = 0; main.scrollTop = 0;
+    if (mq.matches) window.scrollTo(0, 0);
+  }
+
+  function render() {
+    const p = cur, V = p.media.filter(m => m.video), I = photos();
+    let h = `<div class="track">`;
+    if (!p.media.length) {
+      h += `<section class="blk b-text b-info"><h2>${inline(p.title)}</h2>${paras(p.text)}${facts(p)}</section>`;
+    } else {
+      for (const m of V) {
+        h += `<figure class="blk b-video"><button type="button" class="open" data-i="${p.media.indexOf(m)}" aria-label="Open fullscreen">${media(m)}</button>` +
+          `<figcaption class="cap">${inline(m.caption)}</figcaption>${m.audio ? `<div class="ctl"><button type="button" class="snd">sound: ${sound ? "on" : "off"}</button></div>` : ""}</figure>`;
+      }
+      if (I.length) {
+        h += `<section class="blk b-pair" aria-label="Photographs"><div class="pair" id="pair"></div>` +
+          `<div class="ctl"><span id="count"></span>${I.length > 2 ? `<button type="button" id="prev" aria-label="Previous pair">← prev</button><button type="button" id="next" aria-label="Next pair">next →</button>` : ""}</div>` +
+          (I.length > 2 ? `<div class="series" id="series">${I.map((m, k) => `<button type="button" data-k="${k}" aria-label="Show ${k + 1}">${thumb(m)}</button>`).join("")}</div>` : "") +
+          `</section>`;
+      }
+      if (p.textTitle || p.text || (p.facts || []).length) {
+        h += `<section class="blk b-text"><h2 class="hd">${inline(p.textTitle || "Text")}</h2>${paras(p.text)}${facts(p)}</section>`;
+      }
+    }
+    main.innerHTML = h + `</div>`;
+    if (I.length) setPair(pi);
+  }
+
+  function setPair(k) {
+    const I = photos(), n = I.length; if (!n) return;
+    const last = n % 2 ? n - 1 : n - 2;
+    if (k < 0) k = last; else if (k >= n) k = 0;
+    pi = k - (k % 2);
+    $("pair").innerHTML = [I[pi], I[pi + 1]].filter(Boolean).map(m =>
+      `<figure><button type="button" class="open" data-i="${cur.media.indexOf(m)}" aria-label="Open fullscreen">${media(m)}</button><figcaption class="cap">${inline(m.caption)}</figcaption></figure>`).join("");
+    $("count").textContent = n > 1 ? `${pad(pi + 1)}${I[pi + 1] ? "–" + pad(pi + 2) : ""} / ${pad(n)}` : "";
+    main.querySelectorAll(".series button").forEach(b => { const j = +b.dataset.k; b.setAttribute("aria-current", j === pi || j === pi + 1); });
+    const nx = I[(pi + 2) % n], nx2 = I[(pi + 3) % n];
+    [nx, nx2].forEach(m => { if (m) { const im = new Image(); im.src = m.image; } });
+  }
+
+  function setSound(on) {
+    sound = on;
+    main.querySelectorAll(".b-video").forEach(f => {
+      const v = f.querySelector("video"), i = +f.querySelector(".open").dataset.i;
+      if (v && cur.media[i].audio) { v.muted = !sound; v.play().catch(() => {}); }
+    });
+    main.querySelectorAll(".snd").forEach(b => { b.textContent = "sound: " + (sound ? "on" : "off"); });
+  }
+
+  main.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.classList.contains("open")) return openLB(+b.dataset.i);
+    if (b.id === "prev") return setPair(pi - 2);
+    if (b.id === "next") return setPair(pi + 2);
+    if (b.classList.contains("snd")) return setSound(!sound);
+    if (b.closest(".series")) return setPair(+b.dataset.k);
+  });
+
+  /* vertical wheel moves the band sideways */
+  document.addEventListener("wheel", e => {
+    if (mq.matches || e.ctrlKey || !lb.hidden) return;
+    if (e.target.closest && e.target.closest(".panel")) return;
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    if (main.scrollWidth <= main.clientWidth || main.scrollHeight > main.clientHeight + 2) return;
+    main.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? main.clientWidth : 1);
+    e.preventDefault();
+  }, { passive: false });
+
+  /* ---------- fullscreen view ---------- */
+  const lb = $("lb"), lbMedia = $("lbMedia");
+  let lbI = 0, lastFocus = null;
+  function bandVideos(play) { main.querySelectorAll("video").forEach(v => play ? v.play().catch(() => {}) : v.pause()); }
+  function openLB(i) {
+    lastFocus = document.activeElement;
+    lb.hidden = false; document.body.style.overflow = "hidden";
+    bandVideos(false); setLB(i); $("lbClose").focus();
+  }
+  function closeLB() {
+    lb.hidden = true; lbMedia.innerHTML = ""; document.body.style.overflow = "";
+    const m = cur.media[lbI];
+    if (m && m.image) { const k = photos().indexOf(m); if (k !== pi && k !== pi + 1) setPair(k); }
+    bandVideos(true);
+    if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus();
+  }
+  function setLB(i) {
+    const M = cur.media;
+    lbI = (i + M.length) % M.length;
+    const m = M[lbI];
+    lbMedia.innerHTML = media(m, "lb");
+    $("lbTitle").innerHTML = inline(cur.title);
+    $("lbCap").innerHTML = inline(m.caption);
+    $("lbCount").textContent = `${pad(lbI + 1)} / ${pad(M.length)}`;
+    $("lbPrev").hidden = $("lbNext").hidden = M.length < 2;
+    const v = lbMedia.querySelector("video"), sb = $("lbSound");
+    sb.hidden = !(v && m.audio);
+    sb.textContent = "sound: " + (sound ? "on" : "off");
+    if (v) { v.muted = !(sound && m.audio); v.play().catch(() => {}); }
+    const nx = M[(lbI + 1) % M.length]; if (nx && nx.image) { const im = new Image(); im.src = nx.image; }
+  }
+  $("lbClose").addEventListener("click", closeLB);
+  $("lbPrev").addEventListener("click", () => setLB(lbI - 1));
+  $("lbNext").addEventListener("click", () => setLB(lbI + 1));
+  $("lbSound").addEventListener("click", e => {
+    const v = lbMedia.querySelector("video"); sound = !sound; e.currentTarget.textContent = "sound: " + (sound ? "on" : "off");
+    if (v) { v.muted = !sound; v.play().catch(() => {}); }
+  });
+  let tx = null;
+  lb.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", e => {
+    if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 40) { e.preventDefault(); setLB(lbI + (dx < 0 ? 1 : -1)); }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.target.closest && e.target.closest("input,select,textarea")) return;
+    if (!lb.hidden) {
+      if (e.key === "Escape") closeLB();
+      else if (e.key === "ArrowRight") setLB(lbI + 1);
+      else if (e.key === "ArrowLeft") setLB(lbI - 1);
+      return;
+    }
+    if (e.key === "Escape" && !$("panel").hidden) { togglePanel(false); return; }
+    if ($("pair") && photos().length > 2) {
+      if (e.key === "ArrowRight") setPair(pi + 2);
+      else if (e.key === "ArrowLeft") setPair(pi - 2);
+    }
+  });
+
+  /* ---------- type & layout panel ---------- */
+  const panel = $("panel"), aa = $("aa");
+  const getP = (o, path) => path.split(".").reduce((a, k) => (a == null ? a : a[k]), o);
+  const setP = (o, path, v) => { const ks = path.split("."), last = ks.pop(); ks.reduce((a, k) => a[k], o)[last] = v; };
+  const WEIGHTS = [[200, "thin 200"], [300, "light 300"], [400, "regular 400"], [500, "medium 500 (semibold)"], [700, "bold 700"]];
+  const ROLES = [["register", "Register"], ["meta", "Register meta"], ["title", "Titles"], ["text", "Text"], ["caption", "Captions"], ["heading", "Text heading"]];
+  const range = (id, label, key, min, max, step, unit) =>
+    `<div class="row"><label for="${id}">${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" data-k="${key}"><output for="${id}" data-o="${key}" data-u="${unit}"></output></div>`;
+  const select = (id, label, key, opts) =>
+    `<div class="row"><label for="${id}">${label}</label><select id="${id}" data-k="${key}">${opts.map(o => `<option value="${o}">${o}</option>`).join("")}</select></div>`;
+
+  function buildPanel() {
+    panel.innerHTML =
+      `<div class="ph"><strong>Type &amp; layout</strong><button type="button" id="pClose">close</button></div>` +
+      `<fieldset><legend>Type, Helvetica Neue</legend>` +
+      ROLES.map(([k, l]) => range("ps-" + k, l, `type.${k}.size`, 8, 48, 1, "px") +
+        `<div class="row"><span></span><select id="pw-${k}" data-k="type.${k}.weight" aria-label="${l} weight">${WEIGHTS.map(w => `<option value="${w[0]}">${w[1]}</option>`).join("")}</select></div>`).join("") +
+      range("p-lead", "Text leading", "type.text.leading", 1, 2, .05, "") +
+      `</fieldset><fieldset><legend>Layout</legend>` +
+      range("p-ind", "Left indent", "indent", 0, 40, 1, "vw") +
+      range("p-stage", "Video height", "stageHeight", 30, 80, 1, "vh") +
+      range("p-ps", "Photo size", "photoScale", 30, 100, 1, "%") +
+      range("p-gap", "Gap", "gap", 16, 200, 1, "px") +
+      range("p-tw", "Text width", "textWidth", 14, 44, 1, "em") +
+      range("p-mar", "Margin", "margin", 8, 96, 1, "px") +
+      range("p-th", "Thumbnails", "thumbSize", 24, 120, 1, "px") +
+      select("p-thf", "Thumb format", "thumbs", ["original", "square", "portrait"]) +
+      select("p-reg", "Register", "register", ["detailed", "compact"]) +
+      range("p-grey", "Grey", "grey", 0, 85, 1, "%") +
+      `<div class="row"><label for="p-lines">Hairline</label><input type="checkbox" id="p-lines" data-k="lines"></div>` +
+      `</fieldset><div class="pb"><button type="button" id="pCopy">Copy settings</button><button type="button" id="pReset">Reset</button></div>` +
+      `<textarea id="pOut" readonly aria-label="Settings for content.js"></textarea>` +
+      `<p class="ps">Paste over <code>style: {…}</code> in content.js. For the live site set <code>panel: false</code>.</p>`;
+  }
+  function exportText() {
+    return "style: " + JSON.stringify(S, null, 2)
+      .replace(/\[\s+([^\]]+?)\s+\]/g, (m, c) => "[" + c.replace(/\s+/g, " ") + "]")
+      .replace(/\{\s+("size"[^{}]+?)\s+\}/g, (m, c) => "{ " + c.replace(/\s*\n\s*/g, " ") + " }") + ",";
+  }
+  function sync() {
+    panel.querySelectorAll("[data-k]").forEach(el => {
+      const v = getP(S, el.dataset.k);
+      if (el.type === "checkbox") el.checked = !!v; else el.value = v;
+    });
+    panel.querySelectorAll("output").forEach(o => { o.textContent = getP(S, o.dataset.o) + o.dataset.u; });
+    $("pOut").value = exportText();
+  }
+  function togglePanel(open) {
+    panel.hidden = !open; aa.setAttribute("aria-expanded", open);
+    if (open) sync();
+  }
+  if (panelOn) {
+    buildPanel(); aa.hidden = false;
+    aa.addEventListener("click", () => togglePanel(panel.hidden));
+    panel.addEventListener("submit", e => e.preventDefault());
+    panel.addEventListener("input", e => {
+      const el = e.target, k = el.dataset.k; if (!k) return;
+      let v = el.type === "checkbox" ? el.checked : el.value;
+      if (el.type === "range" || /weight$/.test(k)) v = +v;
+      setP(S, k, v); apply(); store.set(KEY, S);
+      const o = panel.querySelector(`output[data-o="${k}"]`); if (o) o.textContent = v + o.dataset.u;
+      $("pOut").value = exportText();
+    });
+    panel.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.id === "pClose") togglePanel(false);
+      if (b.id === "pReset") { S = clone(DEF); store.del(KEY); apply(); sync(); }
+      if (b.id === "pCopy") {
+        const t = exportText(), out = $("pOut");
+        const done = ok => { b.textContent = ok ? "Copied" : "Select text below"; setTimeout(() => { b.textContent = "Copy settings"; }, 1600); if (!ok) { out.focus(); out.select(); } };
+        try { navigator.clipboard.writeText(t).then(() => done(true), () => done(false)); } catch (err) { done(false); }
+      }
+    });
+  }
+
+  /* ---------- start ---------- */
+  apply();
+  window.addEventListener("hashchange", show);
+  if (mq.addEventListener) mq.addEventListener("change", () => setMenu(false));
+  show();
+})();
+</script>
+</body>
+</html>
