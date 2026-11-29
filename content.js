@@ -22,27 +22,27 @@ window.ARCHIV = {
 
   /* Defaults for type and layout. The panel ("Aa", bottom right) changes these
      live; "Copy settings" gives you a new block to paste over this one. */
-  style: {
-    register: "detailed",          // "detailed" (title + meta line) | "compact" (titles only)
-    indent: 14,                    // empty space on the left before the band, % of window width (vw)
-    margin: 28,                    // px page margin
-    gap: 64,                       // px between video, photo pair and text
-    stageHeight: 56,               // video height, % of window height (vh)
-    photoScale: 62,                // photo height, % of the video height
-    textWidth: 24,                 // width of the text block, em
-    thumbs: "original",            // "original" | "square" | "portrait"
-    thumbSize: 44,                 // px height of the series thumbnails
-    grey: 54,                      // secondary text, % lightness (0 black … 100 white)
-    lines: true,                   // hairline under the register
-    type: {
-      register: { size: 15, weight: 400 },
-      meta:     { size: 12, weight: 300 },
-      title:    { size: 15, weight: 500 },
-      text:     { size: 15, weight: 400, leading: 1.4 },
-      caption:  { size: 12, weight: 400 },
-      heading:  { size: 12, weight: 300 }   // studie: / material: lines above the text
-    }
-  },
+ style: {
+  "register": "detailed",
+  "indent": 14,
+  "margin": 28,
+  "gap": 64,
+  "stageHeight": 46,
+  "photoScale": 40,
+  "textWidth": 24,
+  "thumbs": "original",
+  "thumbSize": 44,
+  "grey": 54,
+  "lines": true,
+  "type": {
+    "register": { "size": 9, "weight": 400 },
+    "meta": { "size": 8, "weight": 200 },
+    "title": { "size": 10, "weight": 500 },
+    "text": { "size": 40, "weight": 400, "leading": 1.05 },
+    "caption": { "size": 8, "weight": 400 },
+    "heading": { "size": 10, "weight": 300 }
+  }
+},
 
   projects: [
     {
