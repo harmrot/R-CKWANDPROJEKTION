@@ -52,7 +52,7 @@ window.ARCHIV = {
       group: "works",
       info: [],
       media: [
-        { video: "AGIF_Studie1.gif", poster: "AGIF_Studie1.gif", caption: "C0020" },
+        { video: "C0020 (speed).mp4", poster: "C0020 (speed).mp4", caption: "C0020" },
         { image: "media/studie_01/_DSC1513.jpg", caption: "_DSC1513" },
         { image: "media/studie_01/_DSC1514.jpg", caption: "_DSC1514" },
         { image: "media/studie_01/_DSC1515.jpg", caption: "_DSC1515" },
@@ -77,7 +77,7 @@ window.ARCHIV = {
       group: "works",
       info: [],
       media: [
-        { video: "AGIF_Studie2.gif", poster: "AGIF_Studie2.gif", caption: "C0022" },
+        { video: "C0022 (speed).mp4", poster: "C0022 (speed).mp4", caption: "C0022" },
         { image: "media/studie_02/_DSC1526.jpg", caption: "_DSC1526" },
         { image: "media/studie_02/_DSC1528.jpg", caption: "_DSC1528" },
         { image: "media/studie_02/_DSC1529.jpg", caption: "_DSC1529" },
@@ -107,7 +107,7 @@ window.ARCHIV = {
       group: "works",
       info: [],
       media: [
-        { video: "AGIF_Studie3.gif", poster: "AGIF_Studie3.gif", caption: "C0024" },
+        { video: "C0024 (speed).mp4", poster: "C0024 (speed).mp4", caption: "C0024" },
         { image: "media/studie_03/_DSC1570.jpg", caption: "_DSC1570" },
         { image: "media/studie_03/_DSC1571.jpg", caption: "_DSC1571" },
         { image: "media/studie_03/_DSC1572.jpg", caption: "_DSC1572" },
