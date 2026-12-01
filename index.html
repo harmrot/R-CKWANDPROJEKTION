@@ -42,8 +42,7 @@ p{margin:0 0 1em}
 .t.inf{font-size:var(--inf-s);font-weight:var(--inf-w);text-transform:uppercase}
 .grp a[aria-current] .t,.grp a:hover .t{color:var(--ink)}
 .compact .grp a[aria-current] .t{text-decoration:underline}
-.tn{display:flex;justify-content:flex-end;align-items:baseline;gap:.35em}
-.tn::before{content:"\200b"}
+.tn{display:flex;justify-content:space-between;align-items:baseline;gap:.35em}
 .dot{flex:none;width:var(--dot);height:var(--dot);border-radius:50%;background:var(--ink)}
 .nr{font-variant-numeric:tabular-nums}
 .band{overflow-x:auto;overflow-y:auto;overscroll-behavior:contain;padding:2.2em 0 1.4em;scrollbar-width:thin;scrollbar-color:#d4d4d4 transparent}
@@ -250,12 +249,13 @@ window.__archiv = function () {
   $("home").href = "#" + P[0].slug;
   const groups = [];
   for (const p of P) { const g = p.group || ""; let G = groups.find(x => x.g === g); if (!G) groups.push(G = { g, items: [] }); G.items.push(p); }
-  /* Register entry: one black dot per study number, right-aligned (studie_01 -> ●, studie_02 -> ● ●, studie_03 -> ● ● ●).
-     Set nr: "…" in content.js to choose the number yourself, nr: "" to show the normal title. */
+  /* Register entry: a black dot on the left, the study number on the right (studie_01 -> ●  1).
+     The dot is exactly as tall as the digits. Set nr: "…" in content.js to choose the number yourself,
+     nr: "" to show the normal title. */
   const num = p => ("nr" in p) ? String(p.nr) : ((plain(p.title).match(/(\d+)\s*$/) || [])[1] || "");
   nav.innerHTML = groups.map(G => `<ul class="grp">${G.items.map(p => {
     const k = parseInt(num(p), 10);
-    const t = k > 0 ? `<span class="t tn">${'<span class="dot" aria-hidden="true"></span>'.repeat(Math.min(k, 40))}</span>`
+    const t = k > 0 ? `<span class="t tn"><span class="dot" aria-hidden="true"></span><span class="nr">${k}</span></span>`
                     : `<span class="t${p.media.length ? "" : " inf"}">${inline(p.title)}<i class="bl" aria-hidden="true"></i></span>`;
     return `<li><a href="#${esc(p.slug)}" data-slug="${esc(p.slug)}" aria-label="${esc(plain(p.title))}">${t}${p.meta ? `<span class="m">${inline(p.meta)}<i class="bl" aria-hidden="true"></i></span>` : ""}</a></li>`;
   }).join("")}</ul>`).join("");
