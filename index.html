@@ -15,7 +15,7 @@
    LAYOUT  laptop: register as one line on top, below it the project as a band that scrolls sideways, indented from the left; phone: one stacked column */
 :root{color-scheme:light;--bg:#fff;--ink:#000;--grey:hsl(0 0% 54%);--line:#e2e2e2;--rule:#e2e2e2;--off:color-mix(in srgb,var(--grey) 70%,#000);
 --indent:14vw;--mar:28px;--gap:64px;--below:100vh;--stage-h:56vh;--ps:.62;--text-w:24em;--thumb-w:36px;
---nav-s:15px;--nav-w:400;--meta-s:12px;--meta-w:300;--ttl-s:15px;--ttl-w:500;--txt-s:15px;--txt-w:400;--lead:1.4;--cap-s:12px;--cap-w:400;--hd-s:12px;--hd-w:300;--dot:.72em;
+--nav-s:15px;--nav-w:400;--meta-s:12px;--meta-w:300;--ttl-s:15px;--ttl-w:500;--txt-s:15px;--txt-w:400;--lead:1.4;--cap-s:12px;--cap-w:400;--hd-s:12px;--hd-w:300;--inf-s:8px;--inf-w:400;--dot:.72em;
 --font:"Helvetica Neue","HelveticaNeue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -31,13 +31,15 @@ p{margin:0 0 1em}
 .site{flex:none;min-width:calc(var(--indent) - var(--mar));padding-right:2.4em;display:flex;justify-content:space-between;align-items:baseline;gap:1em;font-size:var(--ttl-s);font-weight:var(--ttl-w);line-height:1.25}
 .site a{text-decoration:none;overflow-wrap:anywhere}
 .idx{display:none}
-#nav{flex:1;display:flex;gap:2.4em}
-.grp{display:flex;flex-wrap:wrap;gap:.6em 2.4em;list-style:none;margin:0;padding:0}
+#nav{flex:1;display:flex;align-items:flex-start;gap:2.4em}
+.bl{display:inline-block;width:0;height:0;vertical-align:baseline}
+.grp{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6em 2.4em;list-style:none;margin:0;padding:0}
 .grp+.grp{margin-left:auto;flex:none;flex-wrap:nowrap}
 .grp a{display:block;text-decoration:none}
 .t{display:block;font-size:var(--nav-s);font-weight:var(--nav-w);line-height:1.25;color:var(--off)}
 .m{display:block;font-size:var(--meta-s);font-weight:var(--meta-w);line-height:1.3;color:var(--grey);margin-top:.2em;text-transform:uppercase}
 .compact .m{display:none}
+.t.inf{font-size:var(--inf-s);font-weight:var(--inf-w);text-transform:uppercase}
 .grp a[aria-current] .t,.grp a:hover .t{color:var(--ink)}
 .compact .grp a[aria-current] .t{text-decoration:underline}
 .tn{display:flex;justify-content:flex-end;align-items:baseline;gap:.35em}
@@ -205,12 +207,12 @@ body{display:block;overflow:visible}
 
   /* ---------- style ---------- */
   const FALLBACK = { register: "detailed", indent: 14, margin: 28, gap: 64, below: 100, stageHeight: 56, photoScale: 62, textWidth: 24, thumbs: "original", thumbSize: 44, grey: 54, lines: true,
-    type: { register: { size: 15, weight: 400 }, meta: { size: 12, weight: 300 }, title: { size: 15, weight: 500 }, text: { size: 15, weight: 400, leading: 1.4 }, caption: { size: 12, weight: 400 }, heading: { size: 12, weight: 300 } } };
+    type: { register: { size: 15, weight: 400 }, meta: { size: 12, weight: 300 }, title: { size: 15, weight: 500 }, text: { size: 15, weight: 400, leading: 1.4 }, caption: { size: 12, weight: 400 }, heading: { size: 12, weight: 300 }, info: { size: 8, weight: 400 } } };
   const DEF = merge(FALLBACK, A.style);
   const panelOn = site.panel === true || /[?&]panel\b/.test(location.search);
   const KEY = "archiv-style-v2:archive_47151120";   /* fixed, so saved panel values survive a title change */
   let S = panelOn ? merge(DEF, store.get(KEY)) : clone(DEF);
-  const VARS = [["register", "nav"], ["meta", "meta"], ["title", "ttl"], ["text", "txt"], ["caption", "cap"], ["heading", "hd"]];
+  const VARS = [["register", "nav"], ["meta", "meta"], ["title", "ttl"], ["text", "txt"], ["caption", "cap"], ["heading", "hd"], ["info", "inf"]];
 
   function apply() {
     const r = root.style, t = S.type;
@@ -229,6 +231,8 @@ body{display:block;overflow:visible}
     $("reg").classList.toggle("compact", S.register === "compact");
     root.dataset.thumbs = S.thumbs;
     fitDot();
+    alignReg();
+    fitSeries();
   }
 
   /* dot diameter = measured height of the digits, so it sits flush with the number top and bottom */
@@ -243,7 +247,7 @@ body{display:block;overflow:visible}
 
   /* ---------- register ---------- */
   const nav = $("nav"), main = $("main"), reg = $("reg");
-  $("home").textContent = site.title;
+  $("home").innerHTML = esc(site.title) + '<i class="bl" aria-hidden="true"></i>';
   $("home").href = "#" + P[0].slug;
   const groups = [];
   for (const p of P) { const g = p.group || ""; let G = groups.find(x => x.g === g); if (!G) groups.push(G = { g, items: [] }); G.items.push(p); }
@@ -253,9 +257,22 @@ body{display:block;overflow:visible}
   nav.innerHTML = groups.map(G => `<ul class="grp">${G.items.map(p => {
     const k = parseInt(num(p), 10);
     const t = k > 0 ? `<span class="t tn">${'<span class="dot" aria-hidden="true"></span>'.repeat(Math.min(k, 40))}</span>`
-                    : `<span class="t">${inline(p.title)}</span>`;
-    return `<li><a href="#${esc(p.slug)}" data-slug="${esc(p.slug)}" aria-label="${esc(plain(p.title))}">${t}${p.meta ? `<span class="m">${inline(p.meta)}</span>` : ""}</a></li>`;
+                    : `<span class="t${p.media.length ? "" : " inf"}">${inline(p.title)}<i class="bl" aria-hidden="true"></i></span>`;
+    return `<li><a href="#${esc(p.slug)}" data-slug="${esc(p.slug)}" aria-label="${esc(plain(p.title))}">${t}${p.meta ? `<span class="m">${inline(p.meta)}<i class="bl" aria-hidden="true"></i></span>` : ""}</a></li>`;
   }).join("")}</ul>`).join("");
+
+  /* RÜCKWANDPROJEKTION, ABOUT and CONTACT sit on the bottom line (baseline) of the meta lines.
+     Measured with invisible baseline markers, so it holds for every size set in the panel. */
+  function alignReg() {
+    const site = reg.querySelector(".site"), info = nav.querySelector(".grp+.grp");
+    if (site) site.style.marginTop = ""; if (info) info.style.marginTop = "";
+    if (mq.matches || S.register === "compact") return;
+    const m = nav.querySelector(".m .bl"); if (!m) return;
+    const line = m.getBoundingClientRect().bottom;
+    const shift = (el, mk) => { if (!el || !mk) return; const d = line - mk.getBoundingClientRect().bottom; if (d > 0) el.style.marginTop = d.toFixed(2) + "px"; };
+    shift(site, $("home").querySelector(".bl"));
+    shift(info, info && info.querySelector(".bl"));
+  }
 
   function setMenu(open) {
     reg.classList.toggle("menu", open);
@@ -318,6 +335,25 @@ body{display:block;overflow:visible}
     }
     main.innerHTML = h + `</div>`;
     if (I.length) setPair(pi);
+    fitSeries();
+  }
+
+  /* keep the material line flush with the bottom of the video: if the column under the photos
+     is taller than the video (smaller windows, many photos), the thumbnails get more columns
+     and become smaller until it fits */
+  function fitSeries() {
+    const col = main.querySelector(".b-pair"), s = col && col.querySelector(".series");
+    if (!s) return;
+    s.style.gridTemplateColumns = "";
+    if (mq.matches || !col.querySelector(".b-mat")) return;
+    const target = parseFloat(getComputedStyle(col).minHeight) || 0;
+    const n = s.children.length;
+    let c = getComputedStyle(s).gridTemplateColumns.split(" ").length;
+    col.style.minHeight = "0px";
+    while (col.getBoundingClientRect().height > target + 0.5 && c < n) {
+      c++; s.style.gridTemplateColumns = `repeat(${c}, minmax(0, 1fr))`;
+    }
+    col.style.minHeight = "";
   }
 
   function setPair(k) {
@@ -415,7 +451,7 @@ body{display:block;overflow:visible}
   const getP = (o, path) => path.split(".").reduce((a, k) => (a == null ? a : a[k]), o);
   const setP = (o, path, v) => { const ks = path.split("."), last = ks.pop(); ks.reduce((a, k) => a[k], o)[last] = v; };
   const WEIGHTS = [[200, "thin 200"], [300, "light 300"], [400, "regular 400"], [500, "medium 500 (semibold)"], [700, "bold 700"]];
-  const ROLES = [["register", "Register"], ["meta", "Register meta"], ["title", "Titles"], ["text", "Text"], ["caption", "Captions"], ["heading", "Text heading"]];
+  const ROLES = [["register", "Register"], ["meta", "Register meta"], ["title", "Titles"], ["text", "Text"], ["caption", "Captions"], ["heading", "Text heading"], ["info", "About / Contact"]];
   const range = (id, label, key, min, max, step, unit) =>
     `<div class="row"><label for="${id}">${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" data-k="${key}"><output for="${id}" data-o="${key}" data-u="${unit}"></output></div>`;
   const select = (id, label, key, opts) =>
@@ -487,9 +523,11 @@ body{display:block;overflow:visible}
 
   /* ---------- start ---------- */
   apply();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDot);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitDot(); alignReg(); fitSeries(); });
   window.addEventListener("hashchange", show);
-  if (mq.addEventListener) mq.addEventListener("change", () => setMenu(false));
+  let rsz = 0;
+  window.addEventListener("resize", () => { cancelAnimationFrame(rsz); rsz = requestAnimationFrame(() => { alignReg(); fitSeries(); }); });
+  if (mq.addEventListener) mq.addEventListener("change", () => { setMenu(false); alignReg(); fitSeries(); });
   show();
 })();
 </script>
