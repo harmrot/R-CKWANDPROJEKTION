@@ -14,7 +14,7 @@
    TYPE    Helvetica Neue only; sizes and weights come from content.js and the Aa panel
    LAYOUT  laptop: register as one line on top, below it the project as a band that scrolls sideways, indented from the left; phone: one stacked column */
 :root{color-scheme:light;--bg:#fff;--ink:#000;--grey:hsl(0 0% 54%);--line:#e2e2e2;--rule:#e2e2e2;--off:color-mix(in srgb,var(--grey) 70%,#000);
---indent:14vw;--mar:28px;--gap:64px;--stage-h:56vh;--ps:.62;--text-w:24em;--thumb-w:36px;
+--indent:14vw;--mar:28px;--gap:64px;--below:100vh;--stage-h:56vh;--ps:.62;--text-w:24em;--thumb-w:36px;
 --nav-s:15px;--nav-w:400;--meta-s:12px;--meta-w:300;--ttl-s:15px;--ttl-w:500;--txt-s:15px;--txt-w:400;--lead:1.4;--cap-s:12px;--cap-w:400;--hd-s:12px;--hd-w:300;--dot:.72em;
 --font:"Helvetica Neue","HelveticaNeue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -27,7 +27,7 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
 :focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 img,video{display:block}
 p{margin:0 0 1em}
-.top{display:flex;align-items:flex-start;padding:var(--mar) var(--mar) 1em;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:flex-start;padding:var(--mar) var(--mar) 1em;border-bottom:1px solid transparent}
 .site{flex:none;min-width:calc(var(--indent) - var(--mar));padding-right:2.4em;display:flex;justify-content:space-between;align-items:baseline;gap:1em;font-size:var(--ttl-s);font-weight:var(--ttl-w);line-height:1.25}
 .site a{text-decoration:none;overflow-wrap:anywhere}
 .idx{display:none}
@@ -45,6 +45,8 @@ p{margin:0 0 1em}
 .dot{flex:none;width:var(--dot);height:var(--dot);border-radius:50%;background:var(--ink)}
 .nr{font-variant-numeric:tabular-nums}
 .band{overflow-x:auto;overflow-y:auto;overscroll-behavior:contain;padding:2.2em 0 1.4em;scrollbar-width:thin;scrollbar-color:#d4d4d4 transparent}
+.band::after{content:"";display:block;height:var(--below)}   /* scroll distance downwards */
+.band>.track{min-height:100%}
 .track{display:flex;align-items:flex-start;gap:var(--gap);width:max-content;padding:0 var(--mar) 0 var(--indent)}
 .blk{flex:none;margin:0}
 .open{display:block;cursor:zoom-in}
@@ -119,6 +121,7 @@ body{display:block;overflow:visible}
 .grp{flex-direction:column;align-items:flex-start;gap:.9em}
 .grp+.grp{margin-left:0}
 .band{overflow:visible;padding:22px 16px 96px}
+.band::after{display:none}
 .track{display:block;width:auto;padding:0}
 .b-video{margin-bottom:28px}
 .b-video video{width:100%;height:auto}
@@ -201,7 +204,7 @@ body{display:block;overflow:visible}
   });
 
   /* ---------- style ---------- */
-  const FALLBACK = { register: "detailed", indent: 14, margin: 28, gap: 64, stageHeight: 56, photoScale: 62, textWidth: 24, thumbs: "original", thumbSize: 44, grey: 54, lines: true,
+  const FALLBACK = { register: "detailed", indent: 14, margin: 28, gap: 64, below: 100, stageHeight: 56, photoScale: 62, textWidth: 24, thumbs: "original", thumbSize: 44, grey: 54, lines: true,
     type: { register: { size: 15, weight: 400 }, meta: { size: 12, weight: 300 }, title: { size: 15, weight: 500 }, text: { size: 15, weight: 400, leading: 1.4 }, caption: { size: 12, weight: 400 }, heading: { size: 12, weight: 300 } } };
   const DEF = merge(FALLBACK, A.style);
   const panelOn = site.panel === true || /[?&]panel\b/.test(location.search);
@@ -214,6 +217,7 @@ body{display:block;overflow:visible}
     r.setProperty("--indent", S.indent + "vw");
     r.setProperty("--mar", S.margin + "px");
     r.setProperty("--gap", S.gap + "px");
+    r.setProperty("--below", S.below + "vh");
     r.setProperty("--stage-h", S.stageHeight + "vh");
     r.setProperty("--ps", S.photoScale / 100);
     r.setProperty("--text-w", S.textWidth + "em");
@@ -347,16 +351,6 @@ body{display:block;overflow:visible}
     if (b.closest(".series")) return setPair(+b.dataset.k);
   });
 
-  /* vertical wheel moves the band sideways */
-  document.addEventListener("wheel", e => {
-    if (mq.matches || e.ctrlKey || !lb.hidden) return;
-    if (e.target.closest && e.target.closest(".panel")) return;
-    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-    if (main.scrollWidth <= main.clientWidth || main.scrollHeight > main.clientHeight + 2) return;
-    main.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? main.clientWidth : 1);
-    e.preventDefault();
-  }, { passive: false });
-
   /* ---------- fullscreen view ---------- */
   const lb = $("lb"), lbMedia = $("lbMedia");
   let lbI = 0, lastFocus = null;
@@ -431,7 +425,7 @@ body{display:block;overflow:visible}
     panel.innerHTML =
       `<div class="ph"><strong>Type &amp; layout</strong><button type="button" id="pClose">close</button></div>` +
       `<fieldset><legend>Type, Helvetica Neue</legend>` +
-      ROLES.map(([k, l]) => range("ps-" + k, l, `type.${k}.size`, 8, 48, 1, "px") +
+      ROLES.map(([k, l]) => range("ps-" + k, l, `type.${k}.size`, 6, 48, 1, "px") +
         `<div class="row"><span></span><select id="pw-${k}" data-k="type.${k}.weight" aria-label="${l} weight">${WEIGHTS.map(w => `<option value="${w[0]}">${w[1]}</option>`).join("")}</select></div>`).join("") +
       range("p-lead", "Text leading", "type.text.leading", 1, 2, .05, "") +
       `</fieldset><fieldset><legend>Layout</legend>` +
@@ -439,13 +433,13 @@ body{display:block;overflow:visible}
       range("p-stage", "Video height", "stageHeight", 30, 80, 1, "vh") +
       range("p-ps", "Photo size", "photoScale", 30, 100, 1, "%") +
       range("p-gap", "Gap", "gap", 16, 200, 1, "px") +
+      range("p-below", "Scroll down", "below", 0, 200, 1, "vh") +
       range("p-tw", "Text width", "textWidth", 14, 44, 1, "em") +
       range("p-mar", "Margin", "margin", 8, 96, 1, "px") +
       range("p-th", "Thumb size", "thumbSize", 20, 240, 1, "px") +
       select("p-thf", "Thumb format", "thumbs", ["original", "square", "portrait"]) +
       select("p-reg", "Register", "register", ["detailed", "compact"]) +
       range("p-grey", "Grey", "grey", 0, 85, 1, "%") +
-      `<div class="row"><label for="p-lines">Hairline</label><input type="checkbox" id="p-lines" data-k="lines"></div>` +
       `</fieldset><div class="pb"><button type="button" id="pCopy">Copy settings</button><button type="button" id="pReset">Reset</button></div>` +
       `<textarea id="pOut" readonly aria-label="Settings for content.js"></textarea>` +
       `<p class="ps">Paste over <code>style: {…}</code> in content.js. For the live site set <code>panel: false</code>.</p>`;
