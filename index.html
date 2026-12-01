@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>archive_47151120</title>
+<title>RÜCKWANDPROJEKTION</title>
 <meta name="description" content="Project documentation">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3C/svg%3E">
 <style>
@@ -14,8 +14,8 @@
    TYPE    Helvetica Neue only; sizes and weights come from content.js and the Aa panel
    LAYOUT  laptop: register as one line on top, below it the project as a band that scrolls sideways, indented from the left; phone: one stacked column */
 :root{color-scheme:light;--bg:#fff;--ink:#000;--grey:hsl(0 0% 54%);--line:#e2e2e2;--rule:#e2e2e2;--off:color-mix(in srgb,var(--grey) 70%,#000);
---indent:14vw;--mar:28px;--gap:64px;--stage-h:56vh;--ps:.62;--text-w:24em;--thumb-h:44px;
---nav-s:15px;--nav-w:400;--meta-s:12px;--meta-w:300;--ttl-s:15px;--ttl-w:500;--txt-s:15px;--txt-w:400;--lead:1.4;--cap-s:12px;--cap-w:400;--hd-s:12px;--hd-w:300;
+--indent:14vw;--mar:28px;--gap:64px;--stage-h:56vh;--ps:.62;--text-w:24em;--thumb-w:36px;
+--nav-s:15px;--nav-w:400;--meta-s:12px;--meta-w:300;--ttl-s:15px;--ttl-w:500;--txt-s:15px;--txt-w:400;--lead:1.4;--cap-s:12px;--cap-w:400;--hd-s:12px;--hd-w:300;--dot:.72em;
 --font:"Helvetica Neue","HelveticaNeue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -36,10 +36,14 @@ p{margin:0 0 1em}
 .grp+.grp{margin-left:auto;flex:none;flex-wrap:nowrap}
 .grp a{display:block;text-decoration:none}
 .t{display:block;font-size:var(--nav-s);font-weight:var(--nav-w);line-height:1.25;color:var(--off)}
-.m{display:block;font-size:var(--meta-s);font-weight:var(--meta-w);line-height:1.3;color:var(--grey);margin-top:.2em}
+.m{display:block;font-size:var(--meta-s);font-weight:var(--meta-w);line-height:1.3;color:var(--grey);margin-top:.2em;text-transform:uppercase}
 .compact .m{display:none}
 .grp a[aria-current] .t,.grp a:hover .t{color:var(--ink)}
 .compact .grp a[aria-current] .t{text-decoration:underline}
+.tn{display:flex;justify-content:flex-end;align-items:baseline;gap:.35em}
+.tn::before{content:"\200b"}
+.dot{flex:none;width:var(--dot);height:var(--dot);border-radius:50%;background:var(--ink)}
+.nr{font-variant-numeric:tabular-nums}
 .band{overflow-x:auto;overflow-y:auto;overscroll-behavior:contain;padding:2.2em 0 1.4em;scrollbar-width:thin;scrollbar-color:#d4d4d4 transparent}
 .track{display:flex;align-items:flex-start;gap:var(--gap);width:max-content;padding:0 var(--mar) 0 var(--indent)}
 .blk{flex:none;margin:0}
@@ -49,16 +53,22 @@ p{margin:0 0 1em}
 .ctl{display:flex;flex-wrap:wrap;gap:.4em 1.4em;margin-top:.8em;font-size:var(--cap-s);color:var(--grey);font-variant-numeric:tabular-nums}
 .ctl button{color:inherit;min-height:24px}
 .ctl button:hover{color:var(--ink)}
+.ctl .nav{display:inline-flex;align-items:baseline;gap:.45em}
 .pair{display:flex;align-items:flex-start;gap:16px}
 .pair figure{margin:0}
 .pair img{height:calc(var(--stage-h) * var(--ps));width:auto;aspect-ratio:auto 3/2;background:#f3f3f3}
-.series{display:flex;flex-wrap:wrap;gap:6px;margin-top:1.6em;width:0;min-width:100%}
-.series button{flex:none;height:var(--thumb-h);opacity:.45;transition:opacity .2s}
+.b-pair{display:flex;flex-direction:column;min-height:var(--stage-h)}
+.series{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(var(--thumb-w),100%),1fr));gap:6px;margin-top:1.2em;width:0;min-width:100%}
+.b-mat{margin-top:auto;padding-top:1.4em;width:0;min-width:100%;overflow-wrap:break-word;text-box:trim-end cap alphabetic}
+.b-mat h2{font-size:var(--hd-s);font-weight:var(--hd-w);line-height:1.45;margin:0}
+.b-mat h2 strong{font-weight:700}
+.b-mat h2+p,.b-mat h2+.facts{margin-top:1.4em}
+.b-mat p:last-child{margin-bottom:0}
+.series button{display:block;opacity:.45;transition:opacity .2s}
 .series button[aria-current=true],.series button:hover{opacity:1}
-.series img{height:100%;width:auto}
-[data-thumbs=square] .series button{width:var(--thumb-h)}
-[data-thumbs=portrait] .series button{width:calc(var(--thumb-h)*.8)}
-[data-thumbs=square] .series img,[data-thumbs=portrait] .series img{width:100%;object-fit:cover}
+.series img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+[data-thumbs=square] .series img{aspect-ratio:1}
+[data-thumbs=portrait] .series img{aspect-ratio:4/5}
 .b-text{width:var(--text-w);overflow-wrap:break-word}
 .b-text h2{font-size:var(--ttl-s);font-weight:var(--ttl-w);margin:0 0 1.6em;line-height:1.25;overflow-wrap:anywhere}
 .b-text h2 strong{font-weight:700}
@@ -106,7 +116,7 @@ body{display:block;overflow:visible}
 .idx{display:block;flex:none;font-size:var(--cap-s);font-weight:400;color:var(--grey);min-height:28px}
 #nav{display:none;flex-direction:column;gap:1.6em;padding:1.4em 0 .6em}
 .top.menu #nav{display:flex}
-.grp{flex-direction:column;gap:.9em}
+.grp{flex-direction:column;align-items:flex-start;gap:.9em}
 .grp+.grp{margin-left:0}
 .band{overflow:visible;padding:22px 16px 96px}
 .track{display:block;width:auto;padding:0}
@@ -114,6 +124,8 @@ body{display:block;overflow:visible}
 .b-video video{width:100%;height:auto}
 .pair img{width:100%;height:auto}
 .pair figure{flex:1 1 0}
+.b-pair{min-height:0}
+.b-mat{margin-top:40px;padding-top:0}
 .b-text,.b-info{width:auto;margin-top:44px}
 .lb{padding:16px}
 }
@@ -193,7 +205,7 @@ body{display:block;overflow:visible}
     type: { register: { size: 15, weight: 400 }, meta: { size: 12, weight: 300 }, title: { size: 15, weight: 500 }, text: { size: 15, weight: 400, leading: 1.4 }, caption: { size: 12, weight: 400 }, heading: { size: 12, weight: 300 } } };
   const DEF = merge(FALLBACK, A.style);
   const panelOn = site.panel === true || /[?&]panel\b/.test(location.search);
-  const KEY = "archiv-style-v2:" + site.title;
+  const KEY = "archiv-style-v2:archive_47151120";   /* fixed, so saved panel values survive a title change */
   let S = panelOn ? merge(DEF, store.get(KEY)) : clone(DEF);
   const VARS = [["register", "nav"], ["meta", "meta"], ["title", "ttl"], ["text", "txt"], ["caption", "cap"], ["heading", "hd"]];
 
@@ -205,13 +217,24 @@ body{display:block;overflow:visible}
     r.setProperty("--stage-h", S.stageHeight + "vh");
     r.setProperty("--ps", S.photoScale / 100);
     r.setProperty("--text-w", S.textWidth + "em");
-    r.setProperty("--thumb-h", S.thumbSize + "px");
+    r.setProperty("--thumb-w", S.thumbSize + "px");
     r.setProperty("--grey", `hsl(0 0% ${S.grey}%)`);
     r.setProperty("--line", S.lines ? "#e2e2e2" : "transparent");
     for (const [k, v] of VARS) { r.setProperty(`--${v}-s`, t[k].size + "px"); r.setProperty(`--${v}-w`, t[k].weight); }
     r.setProperty("--lead", t.text.leading);
     $("reg").classList.toggle("compact", S.register === "compact");
     root.dataset.thumbs = S.thumbs;
+    fitDot();
+  }
+
+  /* dot diameter = measured height of the digits, so it sits flush with the number top and bottom */
+  function fitDot() {
+    const nr = document.querySelector(".tn") || document.querySelector(".t"); if (!nr) return;
+    const cs = getComputedStyle(nr);
+    const c = document.createElement("canvas").getContext("2d");
+    c.font = cs.fontWeight + " 200px " + cs.fontFamily;          /* measured large for precision */
+    const a = c.measureText("01").actualBoundingBoxAscent;   /* dot = height of the digits */
+    if (a > 0) root.style.setProperty("--dot", (a / 200).toFixed(4) + "em");
   }
 
   /* ---------- register ---------- */
@@ -220,8 +243,15 @@ body{display:block;overflow:visible}
   $("home").href = "#" + P[0].slug;
   const groups = [];
   for (const p of P) { const g = p.group || ""; let G = groups.find(x => x.g === g); if (!G) groups.push(G = { g, items: [] }); G.items.push(p); }
-  nav.innerHTML = groups.map(G => `<ul class="grp">${G.items.map(p =>
-    `<li><a href="#${esc(p.slug)}" data-slug="${esc(p.slug)}"><span class="t">${inline(p.title)}</span>${p.meta ? `<span class="m">${inline(p.meta)}</span>` : ""}</a></li>`).join("")}</ul>`).join("");
+  /* Register entry: one black dot per study number, right-aligned (studie_01 -> ●, studie_02 -> ● ●, studie_03 -> ● ● ●).
+     Set nr: "…" in content.js to choose the number yourself, nr: "" to show the normal title. */
+  const num = p => ("nr" in p) ? String(p.nr) : ((plain(p.title).match(/(\d+)\s*$/) || [])[1] || "");
+  nav.innerHTML = groups.map(G => `<ul class="grp">${G.items.map(p => {
+    const k = parseInt(num(p), 10);
+    const t = k > 0 ? `<span class="t tn">${'<span class="dot" aria-hidden="true"></span>'.repeat(Math.min(k, 40))}</span>`
+                    : `<span class="t">${inline(p.title)}</span>`;
+    return `<li><a href="#${esc(p.slug)}" data-slug="${esc(p.slug)}" aria-label="${esc(plain(p.title))}">${t}${p.meta ? `<span class="m">${inline(p.meta)}</span>` : ""}</a></li>`;
+  }).join("")}</ul>`).join("");
 
   function setMenu(open) {
     reg.classList.toggle("menu", open);
@@ -262,6 +292,7 @@ body{display:block;overflow:visible}
 
   function render() {
     const p = cur, V = p.media.filter(m => m.video), I = photos();
+    const hasText = !!(p.textTitle || p.text || (p.facts || []).length);
     let h = `<div class="track">`;
     if (!p.media.length) {
       h += `<section class="blk b-text b-info"><h2>${inline(p.title)}</h2>${paras(p.text)}${facts(p)}</section>`;
@@ -272,11 +303,12 @@ body{display:block;overflow:visible}
       }
       if (I.length) {
         h += `<section class="blk b-pair" aria-label="Photographs"><div class="pair" id="pair"></div>` +
-          `<div class="ctl"><span id="count"></span>${I.length > 2 ? `<button type="button" id="prev" aria-label="Previous pair">← prev</button><button type="button" id="next" aria-label="Next pair">next →</button>` : ""}</div>` +
+          `<div class="ctl">${I.length > 2 ? `<button type="button" id="prev" class="nav" aria-label="Previous pair"><span class="dot" aria-hidden="true"></span>prev</button><button type="button" id="next" class="nav" aria-label="Next pair"><span class="dot" aria-hidden="true"></span>next</button>` : ""}<span id="count"></span></div>` +
           (I.length > 2 ? `<div class="series" id="series">${I.map((m, k) => `<button type="button" data-k="${k}" aria-label="Show ${k + 1}">${thumb(m)}</button>`).join("")}</div>` : "") +
+          (hasText ? `<div class="b-mat"><h2>${inline(p.textTitle || "Text")}</h2>${paras(p.text)}${facts(p)}</div>` : "") +
           `</section>`;
       }
-      if (p.textTitle || p.text || (p.facts || []).length) {
+      if (hasText && !I.length) {
         h += `<section class="blk b-text"><h2 class="hd">${inline(p.textTitle || "Text")}</h2>${paras(p.text)}${facts(p)}</section>`;
       }
     }
@@ -409,7 +441,7 @@ body{display:block;overflow:visible}
       range("p-gap", "Gap", "gap", 16, 200, 1, "px") +
       range("p-tw", "Text width", "textWidth", 14, 44, 1, "em") +
       range("p-mar", "Margin", "margin", 8, 96, 1, "px") +
-      range("p-th", "Thumbnails", "thumbSize", 24, 120, 1, "px") +
+      range("p-th", "Thumb size", "thumbSize", 20, 240, 1, "px") +
       select("p-thf", "Thumb format", "thumbs", ["original", "square", "portrait"]) +
       select("p-reg", "Register", "register", ["detailed", "compact"]) +
       range("p-grey", "Grey", "grey", 0, 85, 1, "%") +
@@ -461,6 +493,7 @@ body{display:block;overflow:visible}
 
   /* ---------- start ---------- */
   apply();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDot);
   window.addEventListener("hashchange", show);
   if (mq.addEventListener) mq.addEventListener("change", () => setMenu(false));
   show();
