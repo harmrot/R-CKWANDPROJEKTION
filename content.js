@@ -14,35 +14,35 @@
 
 window.ARCHIV = {
   site: {
-    title: "archive_47151120",
+    title: "RÜCKWANDPROJEKTION",
     note: "",        // small line under the register; "" hides it
-    panel: false,     // type & layout panel. true while designing, false for the live site.
+    panel: false,    // type & layout panel. true while designing, false for the live site.
                      // Live site: open  yourdomain.com/?panel  to show it anyway.
   },
 
   /* Defaults for type and layout. The panel ("Aa", bottom right) changes these
      live; "Copy settings" gives you a new block to paste over this one. */
- style: {
-  "register": "detailed",
-  "indent": 14,
-  "margin": 28,
-  "gap": 64,
-  "stageHeight": 46,
-  "photoScale": 40,
-  "textWidth": 24,
-  "thumbs": "original",
-  "thumbSize": 44,
-  "grey": 54,
-  "lines": true,
-  "type": {
-    "register": { "size": 9, "weight": 400 },
-    "meta": { "size": 8, "weight": 200 },
-    "title": { "size": 10, "weight": 500 },
-    "text": { "size": 40, "weight": 400, "leading": 1.05 },
-    "caption": { "size": 8, "weight": 400 },
-    "heading": { "size": 10, "weight": 300 }
-  }
-},
+  style: {
+    register: "detailed",          // "detailed" (title + meta line) | "compact" (titles only)
+    indent: 14,                    // empty space on the left before the band, % of window width (vw)
+    margin: 28,                    // px page margin
+    gap: 64,                       // px between video, photo pair and text
+    stageHeight: 64,               // video height, % of window height (vh)
+    photoScale: 50,                // photo height, % of the video height
+    textWidth: 24,                 // width of the text block, em
+    thumbs: "original",            // "original" | "square" | "portrait"
+    thumbSize: 36,                 // px minimum width of a thumbnail; the row always spans the photo pair
+    grey: 54,                      // secondary text, % lightness (0 black … 100 white)
+    lines: true,                   // hairline under the register
+    type: {
+      register: { size: 15, weight: 400 },
+      meta:     { size: 12, weight: 300 },
+      title:    { size: 15, weight: 500 },
+      text:     { size: 15, weight: 400, leading: 1.4 },
+      caption:  { size: 12, weight: 400 },
+      heading:  { size: 12, weight: 300 }   // studie: / material: lines above the text
+    }
+  },
 
   projects: [
     {
@@ -52,7 +52,7 @@ window.ARCHIV = {
       group: "works",
       info: [],
       media: [
-        { video: "C0020 (speed).mp4", poster: "C0020 (speed).mp4", caption: "C0020" },
+        { video: "media/studie_01/C0020.mp4", poster: "media/studie_01/C0020.jpg", caption: "C0020" },
         { image: "media/studie_01/_DSC1513.jpg", caption: "_DSC1513" },
         { image: "media/studie_01/_DSC1514.jpg", caption: "_DSC1514" },
         { image: "media/studie_01/_DSC1515.jpg", caption: "_DSC1515" },
@@ -66,7 +66,7 @@ window.ARCHIV = {
         { image: "media/studie_01/_DSC1524.jpg", caption: "_DSC1524" },
         { image: "media/studie_01/_DSC1525.jpg", caption: "_DSC1525" }
       ],
-      textTitle: "**studie:** 01_material_assemblage_bruder_klaus_kapelle\n**material:** concrete_limestone_steel_wax",
+      textTitle: "concrete, limestone, steel, wax",
       text: ``,
       facts: []
     },
@@ -77,7 +77,7 @@ window.ARCHIV = {
       group: "works",
       info: [],
       media: [
-        { video: "C0022 (speed).mp4", poster: "C0022 (speed).mp4", caption: "C0022" },
+        { video: "media/studie_02/C0022.mp4", poster: "media/studie_02/C0022.jpg", caption: "C0022" },
         { image: "media/studie_02/_DSC1526.jpg", caption: "_DSC1526" },
         { image: "media/studie_02/_DSC1528.jpg", caption: "_DSC1528" },
         { image: "media/studie_02/_DSC1529.jpg", caption: "_DSC1529" },
@@ -96,7 +96,7 @@ window.ARCHIV = {
         { image: "media/studie_02/_DSC1545.jpg", caption: "_DSC1545" },
         { image: "media/studie_02/_DSC1546.jpg", caption: "_DSC1546" }
       ],
-      textTitle: "**studie:** 02_material_assemblage_bruder_klaus_kapelle\n**material:** concrete_limestone_steel_textile_wax",
+      textTitle: "concrete, limestone, steel, textile, wax",
       text: ``,
       facts: []
     },
@@ -107,7 +107,13 @@ window.ARCHIV = {
       group: "works",
       info: [],
       media: [
-        { video: "C0024 (speed).mp4", poster: "C0024 (speed).mp4", caption: "C0024" },
+        { video: "media/studie_03/C0024.mp4", poster: "media/studie_03/C0024.jpg", caption: "C0024" },
+        { image: "media/studie_03/_DSC1563.jpg", caption: "_DSC1563" },
+        { image: "media/studie_03/_DSC1564.jpg", caption: "_DSC1564" },
+        { image: "media/studie_03/_DSC1565.jpg", caption: "_DSC1565" },
+        { image: "media/studie_03/_DSC1566.jpg", caption: "_DSC1566" },
+        { image: "media/studie_03/_DSC1568.jpg", caption: "_DSC1568" },
+        { image: "media/studie_03/_DSC1569.jpg", caption: "_DSC1569" },
         { image: "media/studie_03/_DSC1570.jpg", caption: "_DSC1570" },
         { image: "media/studie_03/_DSC1571.jpg", caption: "_DSC1571" },
         { image: "media/studie_03/_DSC1572.jpg", caption: "_DSC1572" },
@@ -119,7 +125,7 @@ window.ARCHIV = {
         { image: "media/studie_03/_DSC1581.jpg", caption: "_DSC1581" },
         { image: "media/studie_03/_DSC1582.jpg", caption: "_DSC1582" }
       ],
-      textTitle: "**studie:** 03_material_assemblage_bruder_klaus_kapelle\n**material:** concrete_limestone_steel_copper_wax",
+      textTitle: "concrete, limestone, steel, copper, wax",
       text: ``,
       facts: []
     },
