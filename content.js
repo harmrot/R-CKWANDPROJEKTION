@@ -1,5 +1,5 @@
 /* ==========================================================================
-   archive_47151120 — CONTENT
+   RÜCKWANDPROJEKTION — CONTENT
    This is the only file you need to edit. Texts, projects, media, style.
 
    Media:   put files into  media/<folder>/  and reference them here.
@@ -24,23 +24,23 @@ window.ARCHIV = {
      live; "Copy settings" gives you a new block to paste over this one. */
   style: {
     register: "detailed",          // "detailed" (title + meta line) | "compact" (titles only)
-    indent: 14,                    // empty space on the left before the band, % of window width (vw)
-    margin: 28,                    // px page margin
-    gap: 64,                       // px between video, photo pair and text
-    stageHeight: 64,               // video height, % of window height (vh)
-    photoScale: 50,                // photo height, % of the video height
-    textWidth: 24,                 // width of the text block, em
+    indent: 17,                    // empty space on the left before the band, % of window width (vw)
+    margin: 51,                    // px page margin
+    gap: 117,                      // px between video, photo pair and text
+    stageHeight: 50,               // video height, % of window height (vh)
+    photoScale: 51,                // photo height, % of the video height
+    textWidth: 20,                 // width of the text block, em
     thumbs: "original",            // "original" | "square" | "portrait"
-    thumbSize: 36,                 // px minimum width of a thumbnail; the row always spans the photo pair
+    thumbSize: 73,                 // px minimum width of a thumbnail; the row always spans the photo pair
     grey: 54,                      // secondary text, % lightness (0 black … 100 white)
     lines: true,                   // hairline under the register
     type: {
-      register: { size: 15, weight: 400 },
-      meta:     { size: 12, weight: 300 },
-      title:    { size: 15, weight: 500 },
-      text:     { size: 15, weight: 400, leading: 1.4 },
-      caption:  { size: 12, weight: 400 },
-      heading:  { size: 12, weight: 300 }   // studie: / material: lines above the text
+      register: { size: 11, weight: 400 },
+      meta:     { size: 8,  weight: 200 },
+      title:    { size: 11, weight: 500 },
+      text:     { size: 8,  weight: 400, leading: 1.05 },
+      caption:  { size: 9,  weight: 400 },
+      heading:  { size: 8,  weight: 500 }   // material line under the thumbnails
     }
   },
 
@@ -108,12 +108,6 @@ window.ARCHIV = {
       info: [],
       media: [
         { video: "media/studie_03/C0024.mp4", poster: "media/studie_03/C0024.jpg", caption: "C0024" },
-        { image: "media/studie_03/_DSC1563.jpg", caption: "_DSC1563" },
-        { image: "media/studie_03/_DSC1564.jpg", caption: "_DSC1564" },
-        { image: "media/studie_03/_DSC1565.jpg", caption: "_DSC1565" },
-        { image: "media/studie_03/_DSC1566.jpg", caption: "_DSC1566" },
-        { image: "media/studie_03/_DSC1568.jpg", caption: "_DSC1568" },
-        { image: "media/studie_03/_DSC1569.jpg", caption: "_DSC1569" },
         { image: "media/studie_03/_DSC1570.jpg", caption: "_DSC1570" },
         { image: "media/studie_03/_DSC1571.jpg", caption: "_DSC1571" },
         { image: "media/studie_03/_DSC1572.jpg", caption: "_DSC1572" },
