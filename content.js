@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RÜCKWANDPROJEKTION — CONTENT
+   archive_47151120 — CONTENT
    This is the only file you need to edit. Texts, projects, media, style.
 
    Media:   put files into  media/<folder>/  and reference them here.
@@ -27,19 +27,20 @@ window.ARCHIV = {
     indent: 17,                    // empty space on the left before the band, % of window width (vw)
     margin: 51,                    // px page margin
     gap: 117,                      // px between video, photo pair and text
-    stageHeight: 50,               // video height, % of window height (vh)
+    below: 100,                    // how far the page scrolls down below the band, % of window height (vh); 0 = no scrolling
+    stageHeight: 52,               // video height, % of window height (vh)
     photoScale: 51,                // photo height, % of the video height
     textWidth: 20,                 // width of the text block, em
     thumbs: "original",            // "original" | "square" | "portrait"
     thumbSize: 73,                 // px minimum width of a thumbnail; the row always spans the photo pair
     grey: 54,                      // secondary text, % lightness (0 black … 100 white)
-    lines: true,                   // hairline under the register
+    lines: false,                  // (no longer used: the line under the register is removed)
     type: {
       register: { size: 11, weight: 400 },
-      meta:     { size: 8,  weight: 200 },
-      title:    { size: 11, weight: 500 },
-      text:     { size: 8,  weight: 400, leading: 1.05 },
-      caption:  { size: 9,  weight: 400 },
+      meta:     { size: 6,  weight: 200 },
+      title:    { size: 10, weight: 500 },
+      text:     { size: 19, weight: 400, leading: 1 },
+      caption:  { size: 8,  weight: 400 },
       heading:  { size: 8,  weight: 500 }   // material line under the thumbnails
     }
   },
