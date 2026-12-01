@@ -39,9 +39,10 @@ window.ARCHIV = {
       register: { size: 11, weight: 400 },
       meta:     { size: 6,  weight: 200 },
       title:    { size: 10, weight: 500 },
-      text:     { size: 19, weight: 400, leading: 1 },
+      text:     { size: 16, weight: 400, leading: 1 },
       caption:  { size: 8,  weight: 400 },
-      heading:  { size: 8,  weight: 500 }   // material line under the thumbnails
+      heading:  { size: 8,  weight: 500 },  // material line under the thumbnails
+      info:     { size: 8,  weight: 400 }   // ABOUT / CONTACT in the register (always uppercase)
     }
   },
 
