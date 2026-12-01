@@ -28,7 +28,7 @@ window.ARCHIV = {
     margin: 51,                    // px page margin
     gap: 117,                      // px between video, photo pair and text
     below: 100,                    // how far the page scrolls down below the band, % of window height (vh); 0 = no scrolling
-    stageHeight: 52,               // video height, % of window height (vh)
+    stageHeight: 58,               // video height, % of window height (vh)
     photoScale: 51,                // photo height, % of the video height
     textWidth: 20,                 // width of the text block, em
     thumbs: "original",            // "original" | "square" | "portrait"
@@ -129,7 +129,7 @@ window.ARCHIV = {
     /* Info pages: no media -> the text takes the middle column. */
     {
       slug: "about",
-      title: "About",
+      title: "ABOUT",
       group: "information",
       text: `An archive of projects, studies and process documentation in architecture and spatial design.
 
@@ -137,7 +137,7 @@ Each entry collects the video, the images and the text of one project.`
     },
     {
       slug: "contact",
-      title: "Contact",
+      title: "CONTACT",
       group: "information",
       text: `mail@example.com
 
