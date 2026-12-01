@@ -63,7 +63,7 @@ p{margin:0 0 1em}
 .pair img{height:calc(var(--stage-h) * var(--ps));width:auto;aspect-ratio:auto 3/2;background:#f3f3f3}
 .b-pair{display:flex;flex-direction:column;min-height:var(--stage-h)}
 .series{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(var(--thumb-w),100%),1fr));gap:6px;margin-top:1.2em;width:0;min-width:100%}
-.b-mat{margin-top:auto;padding-top:1.4em;width:0;min-width:100%;overflow-wrap:break-word;text-box:trim-end cap alphabetic}
+.b-mat{margin-top:auto;padding-top:1.4em;width:0;min-width:100%;overflow-wrap:break-word}
 .b-mat h2{font-size:var(--hd-s);font-weight:var(--hd-w);line-height:1.45;margin:0}
 .b-mat h2 strong{font-weight:700}
 .b-mat h2+p,.b-mat h2+.facts{margin-top:1.4em}
@@ -157,9 +157,8 @@ body{display:block;overflow:visible}
 <form class="panel" id="panel" hidden></form>
 
 <noscript><p style="padding:28px">This archive needs JavaScript.</p></noscript>
-<script src="content.js"></script>
 <script>
-(function () {
+window.__archiv = function () {
   "use strict";
   const A = window.ARCHIV;
   const $ = id => document.getElementById(id);
@@ -342,10 +341,18 @@ body{display:block;overflow:visible}
      is taller than the video (smaller windows, many photos), the thumbnails get more columns
      and become smaller until it fits */
   function fitSeries() {
-    const col = main.querySelector(".b-pair"), s = col && col.querySelector(".series");
+    const col = main.querySelector(".b-pair"); if (!col) return;
+    const s = col.querySelector(".series");
+    if (s) s.style.gridTemplateColumns = "";
+    const mat = col.querySelector(".b-mat");
+    if (mat) mat.style.marginBottom = "";
+    if (mq.matches || !mat) return;
+    /* the last text line of the material block sits with its baseline exactly on the bottom edge */
+    let last = mat.lastElementChild || mat; if (last.tagName === "DL") last = last.lastElementChild || last;
+    let mk = mat.querySelector(".bl-end");
+    if (!mk) { mk = document.createElement("i"); mk.className = "bl bl-end"; mk.setAttribute("aria-hidden", "true"); last.appendChild(mk); }
+    mat.style.marginBottom = -(mat.getBoundingClientRect().bottom - mk.getBoundingClientRect().bottom).toFixed(2) + "px";
     if (!s) return;
-    s.style.gridTemplateColumns = "";
-    if (mq.matches || !col.querySelector(".b-mat")) return;
     const target = parseFloat(getComputedStyle(col).minHeight) || 0;
     const n = s.children.length;
     let c = getComputedStyle(s).gridTemplateColumns.split(" ").length;
@@ -529,6 +536,16 @@ body{display:block;overflow:visible}
   window.addEventListener("resize", () => { cancelAnimationFrame(rsz); rsz = requestAnimationFrame(() => { alignReg(); fitSeries(); }); });
   if (mq.addEventListener) mq.addEventListener("change", () => { setMenu(false); alignReg(); fitSeries(); });
   show();
+};
+</script>
+<script>
+/* content.js is loaded fresh on every visit, so changes uploaded to GitHub show up
+   without emptying the browser cache */
+(function () {
+  var s = document.createElement("script");
+  s.src = "content.js?v=" + Date.now();
+  s.onload = s.onerror = function () { window.__archiv(); };
+  document.head.appendChild(s);
 })();
 </script>
 </body>
