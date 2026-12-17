@@ -11,12 +11,12 @@
    IDEA    an exhibition wall read from left to right: film, plates in pairs, wall text
    PICTURE the project's video large at the start of a sideways band, its photographs as pairs after it
    COLOUR  white ground, black ink, one grey for secondary lines, hairlines (fixed light palette, as briefed)
-   TYPE    Helvetica Neue only; sizes and weights come from content.js and the Aa panel
-   LAYOUT  laptop: register as one line on top, below it the project as a band that scrolls sideways, indented from the left; phone: one stacked column */
+   TYPE    Neue Haas Unica (Adobe Fonts, kit ID in content.js), otherwise Helvetica Neue; sizes and weights come from content.js and the Aa panel
+   LAYOUT  laptop: title and ABOUT / CONTACT on top, the index as a vertical list (number + name) on the left, the project as a band that scrolls sideways to the right of it; phone: one stacked column */
 :root{color-scheme:light;--bg:#fff;--ink:#000;--grey:hsl(0 0% 54%);--line:#e2e2e2;--rule:#e2e2e2;--off:color-mix(in srgb,var(--grey) 70%,#000);
 --indent:14vw;--mar:28px;--gap:64px;--below:100vh;--stage-h:56vh;--ps:.62;--text-w:24em;--thumb-w:36px;
 --nav-s:15px;--nav-w:400;--meta-s:12px;--meta-w:300;--ttl-s:15px;--ttl-w:500;--txt-s:15px;--txt-w:400;--lead:1.4;--cap-s:12px;--cap-w:400;--hd-s:12px;--hd-w:300;--inf-s:8px;--inf-w:400;--dot:.72em;
---font:"Helvetica Neue","HelveticaNeue",Helvetica,Arial,sans-serif}
+--font:"neue-haas-unica","Neue Haas Unica","Neue Haas Unica Pro","Helvetica Neue","HelveticaNeue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -41,10 +41,14 @@ p{margin:0 0 1em}
 .compact .m{display:none}
 .t.inf{font-size:var(--inf-s);font-weight:var(--inf-w);text-transform:uppercase}
 .grp a[aria-current] .t,.grp a:hover .t{color:var(--ink)}
-.compact .grp a[aria-current] .t{text-decoration:underline}
+.compact .grp a[aria-current] .t:not(.ix){text-decoration:underline}
 .tn{display:flex;justify-content:space-between;align-items:baseline;gap:.35em}
 .dot{flex:none;width:var(--dot);height:var(--dot);border-radius:50%;background:var(--ink)}
 .nr{font-variant-numeric:tabular-nums}
+.t.ix{display:grid;grid-template-columns:calc(var(--nav-s) * 2.9) minmax(0,1fr);color:var(--ink);text-transform:uppercase}
+.ix .nm{text-underline-offset:.18em;text-decoration-thickness:1px}
+.grp a[aria-current] .ix .nm,.grp a:hover .ix .nm{text-decoration:underline}
+.grp a:has(.ix) .m{padding-left:calc(var(--nav-s) * 2.9)}
 .band{overflow-x:auto;overflow-y:auto;overscroll-behavior:contain;padding:2.2em 0 1.4em;scrollbar-width:thin;scrollbar-color:#d4d4d4 transparent}
 .band::after{content:"";display:block;height:var(--below)}   /* scroll distance downwards */
 .band>.track{min-height:100%}
@@ -99,7 +103,7 @@ p{margin:0 0 1em}
 .ph strong{font-weight:500}
 .panel fieldset{border:0;border-top:1px solid var(--rule);margin:10px 0 0;padding:8px 0 0}
 .panel legend{float:left;width:100%;padding:0 0 6px;color:#6b6b6b}
-.row{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.4em;gap:2px 8px;align-items:center;min-height:28px;clear:both}
+.row{display:grid;grid-template-columns:7.2em minmax(0,1fr) 4.6em;gap:2px 8px;align-items:center;min-height:28px;clear:both}
 .row output{text-align:right;font-variant-numeric:tabular-nums}
 .row select{grid-column:2/4;margin-bottom:6px;padding:3px 4px;border:1px solid #cfcfcf;background:#fff;border-radius:0}
 .row input[type=range]{width:100%;accent-color:#000;margin:0}
@@ -111,6 +115,18 @@ p{margin:0 0 1em}
 .ps{color:#6b6b6b;margin:6px 0 0}
 .ps code{font:11px ui-monospace,Menlo,monospace;color:#000}
 @media (prefers-reduced-motion:reduce){.series button{transition:none}}
+/* laptop: title top left, ABOUT / CONTACT top right, the index as a vertical list below the title,
+   the band to the right of it */
+@media (min-width:761px){
+body{grid-template-columns:minmax(max-content,var(--indent)) minmax(0,1fr)}
+.top,#nav{display:contents}
+.site{grid-column:1;grid-row:1;align-self:baseline;min-width:0;padding:var(--mar) 1.2em 0 var(--mar)}
+#nav>.grp:first-child{grid-column:1;grid-row:2;align-self:start;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:calc(var(--nav-s) * .15);padding:2.2em 1.2em var(--mar) var(--mar);max-height:100%;overflow-y:auto}
+.top:not(.compact) #nav>.grp:first-child{gap:calc(var(--nav-s) * .6)}
+#nav>.grp+.grp{grid-column:2;grid-row:1;justify-self:end;align-self:baseline;margin-left:0;padding:var(--mar) var(--mar) 0 0}
+.band{grid-column:2;grid-row:2}
+.track{padding-left:0}
+}
 @media (max-width:760px){
 html,body{height:auto}
 body{display:block;overflow:visible}
@@ -194,7 +210,13 @@ window.__archiv = function () {
   const mq = window.matchMedia("(max-width: 760px)");
 
   /* ---------- data ---------- */
-  const site = Object.assign({ title: "archive", note: "", panel: false }, A.site || {});
+  const site = Object.assign({ title: "archive", note: "", panel: false, typekit: "" }, A.site || {});
+  /* Neue Haas Unica from your Adobe Fonts web project */
+  if (/^[a-z0-9]{5,12}$/.test(site.typekit || "")) {
+    const l = document.createElement("link");
+    l.rel = "stylesheet"; l.href = "https://use.typekit.net/" + site.typekit + ".css";
+    document.head.appendChild(l);
+  }
   const seen = new Set();
   const P = A.projects.map((p, i) => {
     let slug = slugify(p.slug || p.title || "p" + (i + 1));
@@ -205,13 +227,24 @@ window.__archiv = function () {
 
   /* ---------- style ---------- */
   const FALLBACK = { register: "detailed", indent: 14, margin: 28, gap: 64, below: 100, stageHeight: 56, photoScale: 62, textWidth: 24, thumbs: "original", thumbSize: 44, grey: 54, lines: true,
-    type: { register: { size: 15, weight: 400 }, meta: { size: 12, weight: 300 }, title: { size: 15, weight: 500 }, text: { size: 15, weight: 400, leading: 1.4 }, caption: { size: 12, weight: 400 }, heading: { size: 12, weight: 300 }, info: { size: 8, weight: 400 } } };
-  const DEF = merge(FALLBACK, A.style);
+    scale: { base: 10, steps: 1 },
+    type: { register: { step: 0, weight: 400 }, meta: { step: -1, weight: 300 }, title: { step: 0, weight: 500 }, text: { step: 1, weight: 400, leading: 1.4 }, caption: { step: 0, weight: 400 }, heading: { step: 0, weight: 300 }, info: { step: 0, weight: 400 } } };
+  /* Golden section type scale: every size is base × φ^step (φ = 1.618…). With steps: 2 the half steps
+     (√φ = 1.272…) are allowed too; every second size is still exactly φ apart. */
+  const PHI = (1 + Math.sqrt(5)) / 2;
+  const toSteps = st => {          /* older settings gave sizes in px: turn them into the nearest step */
+    if (!st || !st.type) return st;
+    const base = (st.scale && st.scale.base) || 10, div = (st.scale && st.scale.steps) === 2 ? 2 : 1;
+    for (const k in st.type) { const t = st.type[k]; if (t && typeof t.size === "number" && typeof t.step !== "number") t.step = Math.round(div * Math.log(t.size / base) / Math.log(PHI)) / div; }
+    return st;
+  };
+  const DEF = merge(FALLBACK, toSteps(A.style ? clone(A.style) : A.style));
   const panelOn = site.panel === true || /[?&]panel\b/.test(location.search);
   const KEY = "archiv-style-v2:archive_47151120";   /* fixed, so saved panel values survive a title change */
-  let S = panelOn ? merge(DEF, store.get(KEY)) : clone(DEF);
+  let S = panelOn ? merge(DEF, toSteps(store.get(KEY))) : clone(DEF);
   const VARS = [["register", "nav"], ["meta", "meta"], ["title", "ttl"], ["text", "txt"], ["caption", "cap"], ["heading", "hd"], ["info", "inf"]];
 
+  const sizeOf = step => S.scale.base * Math.pow(PHI, step);
   function apply() {
     const r = root.style, t = S.type;
     r.setProperty("--indent", S.indent + "vw");
@@ -224,12 +257,16 @@ window.__archiv = function () {
     r.setProperty("--thumb-w", S.thumbSize + "px");
     r.setProperty("--grey", `hsl(0 0% ${S.grey}%)`);
     r.setProperty("--line", S.lines ? "#e2e2e2" : "transparent");
-    for (const [k, v] of VARS) { r.setProperty(`--${v}-s`, t[k].size + "px"); r.setProperty(`--${v}-w`, t[k].weight); }
+    if (S.scale.steps !== 2) S.scale.steps = 1;
+    for (const [k, v] of VARS) {
+      t[k].step = Math.round(t[k].step * S.scale.steps) / S.scale.steps;   /* only golden steps */
+      r.setProperty(`--${v}-s`, sizeOf(t[k].step).toFixed(3) + "px"); r.setProperty(`--${v}-w`, t[k].weight);
+    }
     r.setProperty("--lead", t.text.leading);
     $("reg").classList.toggle("compact", S.register === "compact");
     root.dataset.thumbs = S.thumbs;
     fitDot();
-    alignReg();
+    alignIndex();
     fitSeries();
   }
 
@@ -249,28 +286,33 @@ window.__archiv = function () {
   $("home").href = "#" + P[0].slug;
   const groups = [];
   for (const p of P) { const g = p.group || ""; let G = groups.find(x => x.g === g); if (!G) groups.push(G = { g, items: [] }); G.items.push(p); }
-  /* Register entry: a black dot on the left, the study number on the right (studie_01 -> ●  1).
-     The dot is exactly as tall as the digits. Set nr: "…" in content.js to choose the number yourself,
-     nr: "" to show the normal title. */
+  /* Index entry: number + name, like "001   STUDIE_01". The number comes from the end of the title
+     (studie_01 -> 001). Set nr: "…" in content.js to choose it yourself, nr: "" for the name only. */
   const num = p => ("nr" in p) ? String(p.nr) : ((plain(p.title).match(/(\d+)\s*$/) || [])[1] || "");
   nav.innerHTML = groups.map(G => `<ul class="grp">${G.items.map(p => {
-    const k = parseInt(num(p), 10);
-    const t = k > 0 ? `<span class="t tn"><span class="dot" aria-hidden="true"></span><span class="nr">${k}</span></span>`
-                    : `<span class="t${p.media.length ? "" : " inf"}">${inline(p.title)}<i class="bl" aria-hidden="true"></i></span>`;
-    return `<li><a href="#${esc(p.slug)}" data-slug="${esc(p.slug)}" aria-label="${esc(plain(p.title))}">${t}${p.meta ? `<span class="m">${inline(p.meta)}<i class="bl" aria-hidden="true"></i></span>` : ""}</a></li>`;
+    const n = num(p), k = parseInt(n, 10);
+    const label = ("nr" in p) ? n : (k > 0 ? String(k).padStart(3, "0") : "");
+    const t = (label && p.media.length)
+      ? `<span class="t ix"><span class="nr">${esc(label)}</span><span class="nm">${inline(p.title)}<i class="bl" aria-hidden="true"></i></span></span>`
+      : `<span class="t${p.media.length ? "" : " inf"}">${inline(p.title)}<i class="bl" aria-hidden="true"></i></span>`;
+    return `<li><a href="#${esc(p.slug)}" data-slug="${esc(p.slug)}" aria-label="${esc(plain(p.title))}">${t}${p.meta ? `<span class="m">${inline(p.meta)}</span>` : ""}</a></li>`;
   }).join("")}</ul>`).join("");
 
-  /* RÜCKWANDPROJEKTION, ABOUT and CONTACT sit on the bottom line (baseline) of the meta lines.
-     Measured with invisible baseline markers, so it holds for every size set in the panel. */
-  function alignReg() {
-    const site = reg.querySelector(".site"), info = nav.querySelector(".grp+.grp");
-    if (site) site.style.marginTop = ""; if (info) info.style.marginTop = "";
-    if (mq.matches || S.register === "compact") return;
-    const m = nav.querySelector(".m .bl"); if (!m) return;
-    const line = m.getBoundingClientRect().bottom;
-    const shift = (el, mk) => { if (!el || !mk) return; const d = line - mk.getBoundingClientRect().bottom; if (d > 0) el.style.marginTop = d.toFixed(2) + "px"; };
-    shift(site, $("home").querySelector(".bl"));
-    shift(info, info && info.querySelector(".bl"));
+  /* The first index entry starts exactly at the top edge of the video: the top of its capital letters
+     is measured and the list is moved by the difference, for every size set in the panel. */
+  function alignIndex() {
+    const list = nav.querySelector(".grp"); if (!list) return;
+    list.style.marginTop = "";
+    if (mq.matches) return;
+    const mk = list.querySelector(".bl"), blk = main.querySelector(".blk");
+    if (!mk || !blk) return;
+    const t = mk.closest(".t"), cs = getComputedStyle(t);
+    const c = document.createElement("canvas").getContext("2d");
+    c.font = cs.fontWeight + " 200px " + cs.fontFamily;
+    const capH = c.measureText("H").actualBoundingBoxAscent / 200 * parseFloat(cs.fontSize);
+    const capTop = mk.getBoundingClientRect().bottom - capH;
+    const top = (blk.querySelector("video, img") || blk).getBoundingClientRect().top;
+    list.style.marginTop = (top - capTop).toFixed(2) + "px";
   }
 
   function setMenu(open) {
@@ -335,6 +377,7 @@ window.__archiv = function () {
     main.innerHTML = h + `</div>`;
     if (I.length) setPair(pi);
     fitSeries();
+    alignIndex();
   }
 
   /* keep the material line flush with the bottom of the video: if the column under the photos
@@ -467,8 +510,10 @@ window.__archiv = function () {
   function buildPanel() {
     panel.innerHTML =
       `<div class="ph"><strong>Type &amp; layout</strong><button type="button" id="pClose">close</button></div>` +
-      `<fieldset><legend>Type, Helvetica Neue</legend>` +
-      ROLES.map(([k, l]) => range("ps-" + k, l, `type.${k}.size`, 6, 48, 1, "px") +
+      `<fieldset><legend>Type, Neue Haas Unica · golden section 1 : 1.618</legend>` +
+      range("p-base", "Scale base", "scale.base", 6, 20, .5, "px") +
+      `<div class="row"><label for="p-steps">Steps</label><select id="p-steps" data-k="scale.steps"><option value="1">φ only (1.618)</option><option value="2">φ and √φ (1.272)</option></select></div>` +
+      ROLES.map(([k, l]) => range("ps-" + k, l, `type.${k}.step`, -2, 4, 1 / S.scale.steps, "") +
         `<div class="row"><span></span><select id="pw-${k}" data-k="type.${k}.weight" aria-label="${l} weight">${WEIGHTS.map(w => `<option value="${w[0]}">${w[1]}</option>`).join("")}</select></div>`).join("") +
       range("p-lead", "Text leading", "type.text.leading", 1, 2, .05, "") +
       `</fieldset><fieldset><legend>Layout</legend>` +
@@ -490,14 +535,20 @@ window.__archiv = function () {
   function exportText() {
     return "style: " + JSON.stringify(S, null, 2)
       .replace(/\[\s+([^\]]+?)\s+\]/g, (m, c) => "[" + c.replace(/\s+/g, " ") + "]")
-      .replace(/\{\s+("size"[^{}]+?)\s+\}/g, (m, c) => "{ " + c.replace(/\s*\n\s*/g, " ") + " }") + ",";
+      .replace(/\{\s+("(?:size|step|base)"[^{}]+?)\s+\}/g, (m, c) => "{ " + c.replace(/\s*\n\s*/g, " ") + " }") + ",";
   }
   function sync() {
     panel.querySelectorAll("[data-k]").forEach(el => {
       const v = getP(S, el.dataset.k);
       if (el.type === "checkbox") el.checked = !!v; else el.value = v;
     });
-    panel.querySelectorAll("output").forEach(o => { o.textContent = getP(S, o.dataset.o) + o.dataset.u; });
+    outputs();
+  }
+  /* a step shows the size it gives, e.g. "16.18 px  (φ¹)" */
+  const fmt = n => (Math.round(n * 100) / 100).toString();
+  const outText = (k, v, u) => /\.step$/.test(k) ? fmt(sizeOf(v)) + " px" : v + u;
+  function outputs() {
+    panel.querySelectorAll("output").forEach(o => { o.textContent = outText(o.dataset.o, getP(S, o.dataset.o), o.dataset.u); });
     $("pOut").value = exportText();
   }
   function togglePanel(open) {
@@ -511,10 +562,10 @@ window.__archiv = function () {
     panel.addEventListener("input", e => {
       const el = e.target, k = el.dataset.k; if (!k) return;
       let v = el.type === "checkbox" ? el.checked : el.value;
-      if (el.type === "range" || /weight$/.test(k)) v = +v;
+      if (el.type === "range" || /weight$/.test(k) || k === "scale.steps") v = +v;
       setP(S, k, v); apply(); store.set(KEY, S);
-      const o = panel.querySelector(`output[data-o="${k}"]`); if (o) o.textContent = v + o.dataset.u;
-      $("pOut").value = exportText();
+      if (k === "scale.steps") { panel.querySelectorAll('input[data-k$=".step"]').forEach(i => { i.step = 1 / S.scale.steps; }); sync(); }
+      else outputs();
     });
     panel.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;
@@ -530,11 +581,12 @@ window.__archiv = function () {
 
   /* ---------- start ---------- */
   apply();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitDot(); alignReg(); fitSeries(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitDot(); alignIndex(); fitSeries(); });
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => { fitDot(); alignIndex(); fitSeries(); });
   window.addEventListener("hashchange", show);
   let rsz = 0;
-  window.addEventListener("resize", () => { cancelAnimationFrame(rsz); rsz = requestAnimationFrame(() => { alignReg(); fitSeries(); }); });
-  if (mq.addEventListener) mq.addEventListener("change", () => { setMenu(false); alignReg(); fitSeries(); });
+  window.addEventListener("resize", () => { cancelAnimationFrame(rsz); rsz = requestAnimationFrame(() => { alignIndex(); fitSeries(); }); });
+  if (mq.addEventListener) mq.addEventListener("change", () => { setMenu(false); alignIndex(); fitSeries(); });
   show();
 };
 </script>
