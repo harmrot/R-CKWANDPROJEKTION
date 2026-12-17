@@ -18,6 +18,8 @@ window.ARCHIV = {
     note: "",        // small line under the register; "" hides it
     panel: false,    // type & layout panel. true while designing, false for the live site.
                      // Live site: open  yourdomain.com/?panel  to show it anyway.
+    typekit: "",     // Adobe Fonts web project ID for Neue Haas Unica, e.g. "abc1234"
+                     // (fonts.adobe.com > Web Projects). "" = Helvetica Neue.
   },
 
   /* Defaults for type and layout. The panel ("Aa", bottom right) changes these
@@ -35,21 +37,24 @@ window.ARCHIV = {
     thumbSize: 73,                 // px minimum width of a thumbnail; the row always spans the photo pair
     grey: 54,                      // secondary text, % lightness (0 black … 100 white)
     lines: false,                  // (no longer used: the line under the register is removed)
-    type: {
-      register: { size: 11, weight: 400 },
-      meta:     { size: 6,  weight: 200 },
-      title:    { size: 10, weight: 500 },
-      text:     { size: 16, weight: 400, leading: 1 },
-      caption:  { size: 8,  weight: 400 },
-      heading:  { size: 8,  weight: 500 },  // material line under the thumbnails
-      info:     { size: 8,  weight: 400 }   // ABOUT / CONTACT in the register (always uppercase)
+    scale: { base: 10, steps: 1 }, // type sizes in the golden section: size = base × 1.618^step
+                                   // steps: 1 = only 1.618 between sizes, 2 = also 1.272 (√1.618) in between
+    type: {                        // step 0 = 10 px, 1 = 16.18 px, 2 = 26.18 px, -1 = 6.18 px, -2 = 3.82 px
+      register: { step: 0,  weight: 400 },   // index: number + name
+      meta:     { step: -1, weight: 200 },
+      title:    { step: 0,  weight: 500 },
+      text:     { step: 1,  weight: 400, leading: 1 },
+      caption:  { step: 0,  weight: 400 },
+      heading:  { step: 0,  weight: 500 },   // material line under the thumbnails
+      info:     { step: 0,  weight: 400 }    // ABOUT / CONTACT (always uppercase)
     }
   },
 
   projects: [
     {
       slug: "studie-01",
-      title: "studie_01",
+      title: "MODELLSTUDIE",
+      nr: "001",
       meta: "2026, material assemblage, se-raumgestaltung",
       group: "works",
       info: [],
@@ -74,7 +79,8 @@ window.ARCHIV = {
     },
     {
       slug: "studie-02",
-      title: "studie_02",
+      title: "MODELLSTUDIE",
+      nr: "002",
       meta: "2026, material assemblage, se-raumgestaltung",
       group: "works",
       info: [],
@@ -104,7 +110,8 @@ window.ARCHIV = {
     },
     {
       slug: "studie-03",
-      title: "studie_03",
+      title: "MODELLSTUDIE",
+      nr: "003",
       meta: "2026, material assemblage, se-raumgestaltung",
       group: "works",
       info: [],
